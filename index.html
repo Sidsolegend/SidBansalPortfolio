@@ -258,7 +258,7 @@
       "@type": "CreativeWork",
       "name": "LYNX",
       "url": "https://sidbansal.me/projects/lynx.html",
-      "description": "12-DOF quadruped, designed but not built yet, running on Rune Harlyk's open-source SpotMicroESP32-Leika firmware. A new small frame for MG90S servos, a Raspberry Pi 5 to ESP32 WiFi link, and person-following from an ESP32-CAM.",
+      "description": "12-DOF quadruped I'm building, running on Rune Harlyk's open-source SpotMicroESP32-Leika firmware. A new small frame for MG90S servos, a Raspberry Pi 5 to ESP32 WiFi link, and person-following from an ESP32-CAM.",
       "isBasedOn": "https://github.com/runeharlyk/SpotMicroESP32-Leika",
       "creator": { "@id": "https://sidbansal.me/#person" }
     }
@@ -515,9 +515,9 @@
 
       <!-- LYNX — unbuilt quadruped: stays a sage text tile (no photo) -->
       <div class="gtile gtile-text proj-card-clickable" data-cat="robotics hardware" onclick="openModal('lynx')" tabindex="0" role="button" aria-label="Open LYNX project details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('lynx')}">
-        <span class="gt-eyebrow">Robotics · Designed</span>
+        <span class="gt-eyebrow">Robotics · Building</span>
         <h3 class="gt-name">LYNX</h3>
-        <p class="gt-sub">12-DOF quadruped · solo · based on Rune Harlyk's open-source SpotMicroESP32-Leika · designed, not built yet.</p>
+        <p class="gt-sub">12-DOF quadruped · solo · based on Rune Harlyk's open-source SpotMicroESP32-Leika · building now.</p>
       </div>
 
       <div class="gtile gtile-greige proj-card-clickable" data-cat="hardware ml" onclick="openModal('lyra')" tabindex="0" role="button" aria-label="Open LYRA project details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('lyra')}">
@@ -657,11 +657,11 @@
             <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">TENSEGRITY</strong> — SUPERball-inspired tensegrity lander testbed: instrumented drop tests against a rigid-box control. <a href="projects/tensegrity-sim.html" style="color:#141413; font-weight:600;">Drop it in 3D</a></span>
             <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Space robotics · Current</span>
           </div>
-          <div class="proj-group-label">Slated next</div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
             <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">LYNX</strong> — 12-DOF quadruped robot with person-following autonomy, built on an open-source SpotMicro base. <a href="projects/lynx-sim.html" style="color:#141413; font-weight:600;">Drive it in 3D</a></span>
-            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Solo · Designed, not built yet</span>
+            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Solo · Building</span>
           </div>
+          <div class="proj-group-label">Slated next</div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px;">
             <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">ORPHEUS</strong> — closed-loop acoustic levitation manipulator, studying how little hardware programmable control needs</span>
             <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">After VOLANS &amp; TENSEGRITY</span>
@@ -1018,7 +1018,7 @@ const PROJECTS = {
   lynx: {
     title: 'LYNX',
     subtitle: '12-DOF Quadruped Robot — Solo Build',
-    status: 'Designed · Not built yet',
+    status: 'Building',
     grad: 'linear-gradient(135deg, #141413 0%, #1b1e16 60%, #2a2e22 100%)',
     statusColor: '#C8CDB0',
     desc: 'SpotMicro-class 12-DOF quadruped, built on Rune Harlyk\'s open-source (MIT) SpotMicroESP32-Leika platform. On top of that: a new small frame for MG90S servos, a WiFi link between a Raspberry Pi 5 and the ESP32, and a person-following state machine that watches through an ESP32-CAM. 202 automated tests pass on a computer. Nothing has run on a real board yet.',
@@ -1028,7 +1028,7 @@ const PROJECTS = {
       ['Compute', 'Raspberry Pi 5 + ESP32 + ESP32-CAM · WiFi'],
       ['Autonomy', 'Person-following state machine (tested in simulation)'],
       ['Frame', '9 printed parts · 12 MG90S servos'],
-      ['Status', 'Solo · designed, not built yet'],
+      ['Status', 'Solo · building'],
     ],
     tags: ['ESP32', 'Raspberry Pi 5', 'Computer Vision', 'WiFi', '3D Printing'],
     github: 'https://github.com/Sidsolegend',
