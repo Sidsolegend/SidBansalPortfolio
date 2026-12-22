@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive LYNX · Siddharth Bansal</title>
+<meta name="description" content="Drive LYNX, a 12-servo walking robot, in your browser. The legs follow the same gait maths as the robot's firmware.">
+<meta name="theme-color" content="#F0EEE6">
+<link rel="canonical" href="https://sidbansal.me/projects/lynx-sim.html">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sim/sim.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the text</a>
+<nav class="site-nav" aria-label="Primary"><div class="nav-inner">
+  <a href="../index.html" class="wordmark">Siddharth Bansal</a>
+  <a href="lynx.html" class="back">← LYNX case study</a>
+</div></nav>
+
+<div id="stage" data-label="3D model of the LYNX walking robot on a grid floor">
+  <div id="load">Loading the robot…</div>
+  <div class="title"><h1>LYNX</h1><p>Walk it around. Drag to look from another side.</p><span class="tag">Designed, not built yet</span></div>
+  <div class="readout">
+    <dl><dt>Speed</dt><dd id="speed">0 mm/s</dd><dt>Feet down</dt><dd id="down">4</dd></dl>
+    <canvas id="falls" width="460" height="152" role="img" aria-label="Chart of when each foot is on the ground"></canvas>
+    <p class="cap">Dark = foot on the ground, last 3 seconds</p>
+  </div>
+  <p class="hint">W A S D or arrow keys to walk, Q and E to sidestep</p>
+  <div class="panel">
+    <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+    <div class="controls">
+      <button id="cover" aria-pressed="false">Open the hood</button>
+      <div class="seg" id="gait" role="group" aria-label="Way of walking">
+        <button value="trot" aria-pressed="true">Trot</button><button value="crawl" aria-pressed="false">Crawl</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <h2>What you're driving</h2>
+  <p>This is the LYNX frame as designed, with AI assistance: a body, four legs and 12 small servos, three per leg. Every part you see is the shape that will be printed.</p>
+  <p>The legs run the same gait maths as the robot's own program. Checked against 5,600 steps recorded from the real firmware, compiled on a laptop, the feet here land within about 1 mm.</p>
+  <h2>What it leaves out</h2>
+  <ul>
+    <li>There's no physics. The robot can't slip, sag or fall over here, and a real one can.</li>
+    <li>Trot keeps two feet down for part of each step and is hard on small servos. Crawl keeps at least three down, so that's how the real robot will start.</li>
+    <li>Nothing has run on real hardware yet.</li>
+  </ul>
+  <h2>Credit</h2>
+  <p>The gait and leg maths are ported from <a href="https://github.com/runeharlyk/SpotMicroESP32-Leika">SpotMicroESP32-Leika</a> by Rune Harlyk (MIT licence). The 3D view uses three.js.</p>
+  <div class="links"><a href="lynx.html">LYNX case study</a><a href="../index.html#projects">All projects</a></div>
+</main>
+<footer><p>© 2026 Siddharth Bansal</p></footer>
+<script type="module" src="../assets/sim/lynx.js"></script>
+</body>
+</html>

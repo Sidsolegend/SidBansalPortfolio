@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CANIS — Welfare-First Behaviour Robot · Siddharth Bansal</title>
-<meta name="description" content="Case study: CANIS, a welfare-first behaviour robot for a fearful dog. Raspberry Pi 5 ArUco vision, ESP32 arousal state machine with hysteresis and graded exposure, ~1 s motion watchdog, Arduino treat dispenser. Rewards leaving a zone — never punishes.">
+<meta name="description" content="Case study: CANIS. Welfare-first behaviour robot for a fearful dog: a YOLO dog detector on a Raspberry Pi 5, an ESP32 state machine, a safety filter that never drives towards the dog, a 1-second motion watchdog and an Arduino treat dispenser. Rewards calm behaviour — never punishes.">
 <meta name="author" content="Siddharth Bansal">
 <meta name="theme-color" content="#F0EEE6">
 <link rel="canonical" href="https://sidbansal.me/projects/canis.html">
 <meta property="og:title" content="CANIS — Welfare-First Behaviour Robot">
-<meta property="og:description" content="Pi 5 ArUco vision + ESP32 arousal state machine + Arduino treat dispenser. Rewards a fearful dog for leaving a zone — never punishes, never advances at low exposure levels.">
+<meta property="og:description" content="Welfare-first behaviour robot for a fearful dog: a YOLO dog detector on a Raspberry Pi 5, an ESP32 state machine, a safety filter that never drives towards the dog, a 1-second motion watchdog and an Arduino treat dispenser. Rewards calm behaviour — never punishes.">
 <meta property="og:url" content="https://sidbansal.me/projects/canis.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://sidbansal.me/assets/projects/canis.webp">
@@ -26,7 +26,7 @@
   "@type": "CreativeWork",
   "name": "CANIS",
   "url": "https://sidbansal.me/projects/canis.html",
-  "description": "Welfare-first behaviour robot for a fearful dog: Raspberry Pi 5 ArUco vision, ESP32 arousal state machine with hysteresis and graded exposure levels, ~1-second motion-watchdog fail-safe, Arduino treat dispenser. Rewards the dog for leaving a zone — never punishes.",
+  "description": "Welfare-first behaviour robot for a fearful dog: a YOLO dog detector on a Raspberry Pi 5, an ESP32 state machine, a safety filter that never drives towards the dog, a 1-second motion watchdog and an Arduino treat dispenser. Rewards calm behaviour — never punishes.",
   "creator": { "@type": "Person", "name": "Siddharth Bansal", "url": "https://sidbansal.me/" }
 }
 </script>
@@ -104,6 +104,7 @@
     <h1>CANIS</h1>
     <p class="sub serif">A behaviour robot for my fearful dog that only ever rewards — built on the position that if a machine is going to interact with an anxious animal, welfare has to be an architectural constraint, not a setting.</p>
     <span class="status-pill">Built · Working</span>
+    <p style="margin-top:22px; font-size:15px; font-weight:600;"><a href="canis-sim.html" style="color:#141413; text-decoration:underline; text-underline-offset:4px;">Drive CANIS in 3D →</a></p>
   </header>
 
   <figure>
@@ -120,13 +121,13 @@
   <section>
     <h2>Constraints</h2>
     <ul>
-      <li><strong>Never punish.</strong> There is no aversive output anywhere in the system — the only actuator pointed at the dog dispenses treats.</li>
-      <li><strong>Never advance at low exposure levels.</strong> The exposure ladder is graded, and the state machine will not escalate while the dog is at a low exposure level. Escalation is earned, not scheduled.</li>
+      <li><strong>Never punish.</strong> There is no aversive output anywhere in the system — it dispenses treats, and its buzzer only plays short, mild tones.</li>
+      <li><strong>Motion is earned.</strong> How much the robot may move is a setting I raise slowly, and it starts at zero every time the robot switches on. It never drives towards Shifu.</li>
       <li><strong>Fail safe around an anxious animal.</strong> A moving robot near a fearful dog must stop the moment perception degrades.</li>
       <li><strong>Cheap, replaceable hardware</strong> split across three controllers, so any one part can be swapped or debugged in isolation.</li>
     </ul>
     <div class="callout">
-      <p><strong>The core design inversion:</strong> CANIS rewards Shifu for <em>leaving</em> a zone — reinforcing the dog's own choice to disengage — rather than punishing him for entering one. Same behavioural goal, opposite emotional experience for the dog.</p>
+      <p><strong>The core design inversion:</strong> CANIS rewards Shifu for settling on his mat, or for <em>leaving</em> a zone — reinforcing the dog's own choice — rather than punishing him for entering one. Same behavioural goal, opposite emotional experience for the dog.</p>
     </div>
   </section>
 
@@ -134,17 +135,17 @@
     <h2>System architecture</h2>
     <p>CANIS is deliberately distributed across three controllers, each doing the job it's best at:</p>
     <ul>
-      <li><strong>Raspberry Pi 5 — perception.</strong> Tracks position via ArUco marker vision and publishes where the dog is relative to the defined zones.</li>
-      <li><strong>ESP32 — behaviour logic.</strong> Runs the arousal state machine: <strong>hysteresis</strong> keeps the state from flapping at boundaries, and <strong>graded exposure levels</strong> gate what the system is allowed to do next. It never advances while exposure is low.</li>
-      <li><strong>Arduino — actuation.</strong> Drives the treat dispenser on command.</li>
+      <li><strong>Raspberry Pi 5 — perception.</strong> Finds Shifu in the camera image with a YOLO dog detector and estimates his direction and distance. It also listens for barking and runs the dashboard.</li>
+      <li><strong>ESP32 — behaviour logic.</strong> Reads the distance sensors and runs three modes. <strong>PLACE</strong> rewards settling on the mat, <strong>GUARD</strong> rewards leaving a spot, and <strong>PLAY</strong> wanders, gives a treat, then backs away so Shifu can follow.</li>
+      <li><strong>Arduino — actuation.</strong> Drives the motors and the treat dispenser on command.</li>
     </ul>
-    <p>Safety is enforced by a <strong>~1-second motion watchdog</strong>: if fresh vision data stops arriving, all motion halts within about a second. The robot is only ever allowed to move while perception is provably alive.</p>
+    <p>Two things keep it safe. A <strong>1-second motion watchdog</strong> on the Arduino stops the motors if the ESP32 goes quiet. A <strong>safety filter</strong> sits in front of the closed-loop drive and removes any motion towards Shifu inside a 60 cm comfort distance. The filter has been run on the robot, but it's switched off by default.</p>
     <div class="spec-grid" style="margin-top:22px;">
-      <div class="spec"><p class="k">Perception</p><p class="v">Raspberry Pi 5 · ArUco marker tracking</p></div>
-      <div class="spec"><p class="k">Behaviour logic</p><p class="v">ESP32 arousal state machine · hysteresis · graded exposure levels</p></div>
-      <div class="spec"><p class="k">Actuation</p><p class="v">Arduino treat dispenser</p></div>
-      <div class="spec"><p class="k">Fail-safe</p><p class="v">~1 s motion watchdog — halt on stale vision</p></div>
-      <div class="spec"><p class="k">Principle</p><p class="v">Reward for leaving a zone · no punishment path exists</p></div>
+      <div class="spec"><p class="k">Perception</p><p class="v">Raspberry Pi 5 · YOLO dog detector · bark detector</p></div>
+      <div class="spec"><p class="k">Behaviour logic</p><p class="v">ESP32 state machine · PLACE, GUARD and PLAY modes</p></div>
+      <div class="spec"><p class="k">Actuation</p><p class="v">Arduino · motors and treat dispenser</p></div>
+      <div class="spec"><p class="k">Fail-safe</p><p class="v">1 s motion watchdog · never drives towards the dog</p></div>
+      <div class="spec"><p class="k">Principle</p><p class="v">Rewards calm choices · no punishment path exists</p></div>
       <div class="spec"><p class="k">Subject</p><p class="v">Shifu (the dog)</p></div>
     </div>
   </section>
@@ -152,9 +153,9 @@
   <section>
     <h2>What I built</h2>
     <ul>
-      <li>The ArUco vision pipeline on the Pi 5 and the zone logic on top of it.</li>
-      <li>The ESP32 arousal state machine — states, hysteresis thresholds, and the graded exposure ladder.</li>
-      <li>The motion-watchdog fail-safe and the inter-controller messaging that carries it.</li>
+      <li>The vision pipeline on the Pi 5: ArUco markers first, now a dog detector that needs no marker.</li>
+      <li>The ESP32 state machine and its three modes.</li>
+      <li>The motion watchdog, the closed-loop drive and its safety filter.</li>
       <li>The Arduino treat-dispenser firmware and the dispenser mechanism itself (CAD below).</li>
       <li>The chassis integration — all three controllers on one moving platform.</li>
     </ul>
@@ -162,21 +163,21 @@
 
   <figure>
     <img src="../assets/projects/canis-cad.webp" alt="CAD render of CANIS — a treat-dispenser hopper and blue electronics modules on a grey deck under a translucent shell, with drive wheels" width="1000" height="820" loading="lazy" decoding="async">
-    <figcaption>CAD: treat hopper feeding the dispenser, electronics deck, and the translucent shell.</figcaption>
+    <figcaption>CAD: treat hopper feeding the dispenser, electronics deck, and the translucent shell. The robot I run today uses an open metal frame instead of the shell.</figcaption>
   </figure>
 
   <section>
     <h2>Results</h2>
-    <p>CANIS is built and working: the full loop — ArUco tracking → arousal state machine → treat dispense on leaving a zone — runs end to end on the real robot, with the watchdog verified to halt motion when the vision feed is interrupted.</p>
+    <p>CANIS is built and working: it finds Shifu, decides whether he has earned a treat, and dispenses it, end to end on the real robot. I supervise every run.</p>
   </section>
 
   <section>
     <h2>Honest limitations</h2>
     <ul>
-      <li><strong>Tuned for one dog.</strong> The exposure ladder and hysteresis thresholds are hand-tuned for Shifu; nothing here is validated across dogs.</li>
-      <li><strong>Marker-based vision.</strong> ArUco tracking means markers in the environment — robust and cheap, but not markerless perception.</li>
+      <li><strong>Tuned for one dog.</strong> The timings and distances are hand-tuned for Shifu; nothing here is validated across dogs.</li>
+      <li><strong>Vision depends on the view.</strong> Shifu has to be in frame, fairly close and not blurred.</li>
       <li><strong>Behavioural outcomes are observational.</strong> I can show the system works as designed; I have not run a controlled study of Shifu's long-term behaviour change.</li>
-      <li><strong>Arousal is inferred from what the system can see</strong>, which is a proxy — not a physiological measurement.</li>
+      <li><strong>Motion can still frighten him.</strong> The safeguards lower that risk. They don't remove it.</li>
     </ul>
   </section>
 

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive CANIS · Siddharth Bansal</title>
+<meta name="description" content="Drive CANIS, a treat robot for a nervous dog, and see its safety filter hold it back.">
+<meta name="theme-color" content="#F0EEE6">
+<link rel="canonical" href="https://sidbansal.me/projects/canis-sim.html">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sim/sim.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the text</a>
+<nav class="site-nav" aria-label="Primary"><div class="nav-inner">
+  <a href="../index.html" class="wordmark">Siddharth Bansal</a>
+  <a href="canis.html" class="back">← CANIS case study</a>
+</div></nav>
+
+<div id="stage" data-label="3D model of the CANIS robot in its shell, with a dog and a mat">
+  <div id="load">Loading the model…</div>
+  <div class="title"><h1>CANIS</h1><p>Try to drive at Shifu. It won’t let you.</p><span class="tag">Shell designed, robot runs without it</span></div>
+  <div class="readout"><dl>
+    <dt>Gap to Shifu</dt><dd id="gap">–</dd><dt>Comfort line</dt><dd id="line">–</dd><dt>You ask for</dt><dd id="ask">–</dd><dt>It does</dt><dd id="got">–</dd><dt>Treats</dt><dd id="count">0</dd>
+  </dl><p class="cap" id="state">Free to drive</p></div>
+  <p class="hint">W A S D or arrow keys to drive</p>
+  <div class="panel">
+    <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+    <div class="controls">
+      <button id="cover" aria-pressed="false">Lift the shell</button>
+      <div class="seg" id="mood" role="group" aria-label="How Shifu feels"><button value="relaxed" aria-pressed="true">Relaxed</button><button value="nervous" aria-pressed="false">Nervous</button></div>
+      <button id="treat" class="main">Give a treat</button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <h2>What's happening</h2>
+  <p>Shifu is my goldendoodle, and he's afraid of things that move. So CANIS has one rule above all others: it never drives towards him past the line drawn around him.</p>
+  <p>Your stick asks for a speed. A small safety filter checks it 60 times a second and passes on only what keeps the gap. If Shifu walks up to the robot, the robot backs away. The filter here uses the same formula and limits as the robot's code.</p>
+  <h2>The two moods</h2>
+  <p>A nervous dog gets 2 m of space, a relaxed one 60 cm. The real robot starts at 2 m, and the line shrinks only when Shifu chooses to come closer. The buttons jump between the two so you can feel the difference.</p>
+  <h2>Treats</h2>
+  <p>When Shifu stays on his mat for 6 seconds, he gets one. There's always a gap of at least 20 seconds between treats, as on the real robot.</p>
+  <h2>What's different from the real one</h2>
+  <ul>
+    <li>The shell is my fifth design and hasn't been printed. The robot that runs at home is on an open metal frame.</li>
+    <li>This robot always knows where Shifu is. The real one has to work it out from a camera and distance sensors.</li>
+    <li>Shifu here follows a simple script. The real Shifu doesn't.</li>
+  </ul>
+  <div class="links"><a href="canis.html">CANIS case study</a><a href="../index.html#projects">All projects</a></div>
+</main>
+<footer><p>© 2026 Siddharth Bansal</p></footer>
+<script type="module" src="../assets/sim/canis.js"></script>
+</body>
+</html>

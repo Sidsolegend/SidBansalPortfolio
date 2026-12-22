@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LYNX — 12-DOF Quadruped Robot · Siddharth Bansal</title>
-<meta name="description" content="Case study: LYNX, a SpotMicro-class 12-DOF quadruped (slated) based on Rune Harlyk's open-source SpotMicroESP32-Leika. Original work: Pi 5–ESP32 UART bridge, person-following vision state machine, and a 0.65× downsizing analysis.">
+<meta name="description" content="Case study: LYNX, a 12-DOF quadruped, designed but not built yet, running on Rune Harlyk's open-source SpotMicroESP32-Leika firmware. A new small frame for MG90S servos, a Raspberry Pi 5 to ESP32 WiFi link, and person-following from an ESP32-CAM.">
 <meta name="author" content="Siddharth Bansal">
 <meta name="theme-color" content="#F0EEE6">
 <link rel="canonical" href="https://sidbansal.me/projects/lynx.html">
-<meta property="og:title" content="LYNX — 12-DOF Quadruped Robot (Slated)">
-<meta property="og:description" content="SpotMicro-class quadruped based on Rune Harlyk's SpotMicroESP32-Leika. Original work: Pi–ESP32 UART bridge, person-following vision state machine, 0.65× downsizing analysis with torque math and an under-S$100 BOM.">
+<meta property="og:title" content="LYNX — 12-DOF Quadruped Robot">
+<meta property="og:description" content="12-DOF quadruped, designed but not built yet, running on Rune Harlyk's open-source SpotMicroESP32-Leika firmware. A new small frame for MG90S servos, a Raspberry Pi 5 to ESP32 WiFi link, and person-following from an ESP32-CAM.">
 <meta property="og:url" content="https://sidbansal.me/projects/lynx.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://sidbansal.me/assets/og-image.png">
@@ -26,7 +26,7 @@
   "@type": "CreativeWork",
   "name": "LYNX",
   "url": "https://sidbansal.me/projects/lynx.html",
-  "description": "SpotMicro-class 12-DOF quadruped (slated) based on Rune Harlyk's open-source SpotMicroESP32-Leika. Original work: Raspberry Pi 5 to ESP32 UART bridge, person-following vision state machine, and a 0.65x downsizing analysis with scaled STLs, torque math and an under-S$100 BOM.",
+  "description": "12-DOF quadruped, designed but not built yet, running on Rune Harlyk's open-source SpotMicroESP32-Leika firmware. A new small frame for MG90S servos, a Raspberry Pi 5 to ESP32 WiFi link, and person-following from an ESP32-CAM.",
   "isBasedOn": "https://github.com/runeharlyk/SpotMicroESP32-Leika",
   "creator": { "@type": "Person", "name": "Siddharth Bansal", "url": "https://sidbansal.me/" }
 }
@@ -104,13 +104,14 @@
   <header>
     <p class="eyebrow">Case Study · Robotics · Solo Project</p>
     <h1>LYNX</h1>
-    <p class="sub serif">A SpotMicro-class 12-DOF quadruped, downsized to fit a school 3D-print budget — slated to follow my current builds (VOLANS and TENSEGRITY).</p>
-    <span class="status-pill">Slated next</span>
+    <p class="sub serif">A SpotMicro-class 12-DOF quadruped, redesigned small enough for a hobby 3D printer. Designed and tested on a computer, not built yet.</p>
+    <span class="status-pill">Designed · Not built yet</span>
+    <p style="margin-top:22px; font-size:15px; font-weight:600;"><a href="lynx-sim.html" style="color:#141413; text-decoration:underline; text-underline-offset:4px;">Drive LYNX in 3D →</a></p>
   </header>
 
   <div class="attribution">
     <p class="k">Built on open source — attribution</p>
-    <p>LYNX is based on <a href="https://github.com/runeharlyk/SpotMicroESP32-Leika" target="_blank" rel="noopener noreferrer">Rune Harlyk's SpotMicroESP32-Leika</a>, an open-source (MIT-licensed) SpotMicro quadruped platform. The base mechanics, servo control and gait firmware are Harlyk's work. Everything described under "What I'm building" below is our team's original work on top of that foundation.</p>
+    <p>LYNX is based on <a href="https://github.com/runeharlyk/SpotMicroESP32-Leika" target="_blank" rel="noopener noreferrer">Rune Harlyk's SpotMicroESP32-Leika</a>, an open-source (MIT-licensed) SpotMicro quadruped platform. The base mechanics, servo control and gait firmware are Harlyk's work. The work under "What I'm building" below sits on top of that foundation. The current frame and much of the newer software were made with AI assistance.</p>
   </div>
 
   <section>
@@ -125,7 +126,7 @@
       <li><strong>An 18-hour print budget.</strong> The full-size SpotMicro STL set takes far longer than the school printer time I can claim, so the robot had to shrink.</li>
       <li><strong>Under S$100 bill of materials.</strong> Student budget, no sponsors.</li>
       <li><strong>Shrinking a robot is not just scaling STLs.</strong> Torque requirements, servo choice, and structural margins all change with scale — the downsizing had to be justified with math, not vibes.</li>
-      <li><strong>Two brains, one body.</strong> The ESP32 (running Leika firmware) owns realtime servo/gait control; a Raspberry Pi 5 owns vision. They need a clean, reliable link.</li>
+      <li><strong>Two brains, one body.</strong> The ESP32 (running Leika firmware) owns realtime servo/gait control; a Raspberry Pi 5 owns vision. They need a link that fails safely.</li>
     </ul>
   </section>
 
@@ -134,25 +135,26 @@
     <p>The division of labour keeps hard-realtime work and heavy compute on separate processors:</p>
     <ul>
       <li><strong>ESP32 — locomotion.</strong> Runs Harlyk's Leika firmware: 12-servo control (3 per leg) and gait generation.</li>
-      <li><strong>Raspberry Pi 5 — perception.</strong> Runs the person-detection pipeline and the following behaviour.</li>
-      <li><strong>UART bridge (original work).</strong> A serial protocol linking the two, so the Pi can command the quadruped without touching the realtime loop.</li>
-      <li><strong>Person-following vision state machine (original work).</strong> The following behaviour is structured as an explicit state machine — searching, tracking, following, lost-target recovery — rather than a single reactive loop.</li>
+      <li><strong>Raspberry Pi 5 — perception.</strong> Takes video from an ESP32-CAM in the robot's head. Runs the person-detection pipeline and the following behaviour.</li>
+      <li><strong>WiFi link.</strong> The Pi sits on the desk and commands the robot over WiFi. If the link, the camera or a sensor goes quiet, the robot stops.</li>
+      <li><strong>Person-following vision state machine.</strong> The following behaviour is structured as an explicit state machine — searching, tracking, following, lost-target recovery — rather than a single reactive loop.</li>
     </ul>
     <div class="spec-grid" style="margin-top:22px;">
       <div class="spec"><p class="k">Base platform</p><p class="v">SpotMicroESP32-Leika — Rune Harlyk (open source, MIT)</p></div>
       <div class="spec"><p class="k">DOF</p><p class="v">12 — 3 per leg</p></div>
-      <div class="spec"><p class="k">Compute</p><p class="v">Raspberry Pi 5 + ESP32 · UART bridge</p></div>
+      <div class="spec"><p class="k">Compute</p><p class="v">Raspberry Pi 5 + ESP32 + ESP32-CAM · WiFi</p></div>
       <div class="spec"><p class="k">Autonomy</p><p class="v">Person-following vision state machine</p></div>
-      <div class="spec"><p class="k">Scale</p><p class="v">0.65× downsized STL set</p></div>
-      <div class="spec"><p class="k">Team</p><p class="v">Solo · slated next</p></div>
+      <div class="spec"><p class="k">Frame</p><p class="v">9 printed parts · 12 MG90S servos</p></div>
+      <div class="spec"><p class="k">Team</p><p class="v">Solo</p></div>
     </div>
   </section>
 
   <section>
-    <h2>What I'm building (original work)</h2>
+    <h2>What I'm building</h2>
     <ul>
       <li><strong>The 0.65× downsizing analysis.</strong> A complete rescale of the platform to fit the 18-hour print budget: a scaled STL set, torque math verifying the servos can still drive the lighter, shorter legs with margin, and a bill of materials that lands under S$100.</li>
-      <li><strong>The Pi 5 ↔ ESP32 UART bridge</strong> connecting perception to locomotion.</li>
+      <li><strong>A new frame.</strong> The scaled-down frame couldn't hold real MG90S servos or the electronics, so the current one is drawn around them. Its nine parts have been checked for collisions in 1,232 leg positions.</li>
+      <li><strong>The Pi 5 ↔ ESP32 link</strong> connecting perception to locomotion, first planned over a cable and now over WiFi.</li>
       <li><strong>The person-following vision state machine</strong> that will drive the robot's behaviour.</li>
     </ul>
   </section>
@@ -163,9 +165,10 @@
       <thead><tr><th scope="col">Workstream</th><th scope="col">State</th></tr></thead>
       <tbody>
         <tr><td>0.65× downsizing analysis (STLs · torque math · &lt;S$100 BOM)</td><td>Done</td></tr>
-        <tr><td>Pi 5 ↔ ESP32 UART bridge</td><td>Designed / in development</td></tr>
-        <tr><td>Person-following vision state machine</td><td>Designed / in development</td></tr>
-        <tr><td>Overall project</td><td>Slated after VOLANS &amp; TENSEGRITY</td></tr>
+        <tr><td>New frame (9 printed parts)</td><td>Designed, checked in CAD</td></tr>
+        <tr><td>Pi 5 ↔ ESP32 WiFi link</td><td>Tested on a computer</td></tr>
+        <tr><td>Person-following vision state machine</td><td>Tested in simulation</td></tr>
+        <tr><td>Overall project</td><td>Ready to test-print</td></tr>
       </tbody>
     </table>
   </section>
@@ -173,10 +176,10 @@
   <section>
     <h2>Honest limitations</h2>
     <ul>
-      <li><strong>LYNX is not built yet.</strong> This page describes analysis and design work plus an open-source foundation — the physical robot starts printing in July 2026.</li>
-      <li><strong>The downsizing analysis is validated on paper and in CAD</strong>, not yet against hardware. Torque math with margins is a prediction; the printed legs will be the test.</li>
-      <li><strong>The person-following behaviour has not been field-tested</strong> — it exists as a designed state machine, not a demonstrated capability.</li>
-      <li><strong>Most of the locomotion stack is inherited</strong>, deliberately: the original contribution is the autonomy layer and the downsizing, and I'd rather be precise about that boundary than vague about it.</li>
+      <li><strong>LYNX is not built yet.</strong> Everything here is design work and computer tests on top of an open-source foundation. 202 automated tests pass, and the leg firmware starts up in an ESP32 emulator, but nothing has run on a real board.</li>
+      <li><strong>The frame and torque numbers are checked on paper and in CAD</strong>, not yet against hardware. Torque math with margins is a prediction; the printed legs will be the test.</li>
+      <li><strong>The person-following behaviour has not been field-tested</strong> — it works in a simulation where feet can't slip and the robot can't fall.</li>
+      <li><strong>Most of the locomotion stack is inherited</strong>, deliberately: what's new is the autonomy layer, the downsizing and the frame, and I'd rather be precise about that boundary than vague about it.</li>
     </ul>
   </section>
 

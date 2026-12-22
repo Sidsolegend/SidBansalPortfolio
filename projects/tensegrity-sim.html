@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop TENSEGRITY · Siddharth Bansal</title>
+<meta name="description" content="Drop a frame of six struts and 24 stretchy cords and see how it protects the box inside.">
+<meta name="theme-color" content="#F0EEE6">
+<link rel="canonical" href="https://sidbansal.me/projects/tensegrity-sim.html">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sim/sim.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the text</a>
+<nav class="site-nav" aria-label="Primary"><div class="nav-inner">
+  <a href="../index.html" class="wordmark">Siddharth Bansal</a>
+  <a href="../index.html#projects" class="back">← All projects</a>
+</div></nav>
+
+<div id="stage" data-label="3D model of a six-strut tensegrity frame holding a box, next to the same box with no frame">
+  <div id="load">Loading the model…</div>
+  <div class="title"><h1>TENSEGRITY</h1><p>The same box, dropped with and without its frame.</p><span class="tag">Simulation, not test data</span></div>
+  <div class="readout">
+    <p>What the box feels</p><canvas id="trace" width="460" height="220" role="img" aria-label="Chart comparing the jolt on each box over time"></canvas>
+    <p class="cap"><b style="color:#141413">Black: in the frame</b><br><b style="color:#B03A24">Red: bare box</b></p>
+  </div>
+  <div class="panel">
+    <button id="drop" class="main">Drop</button>
+    <div class="controls">
+      <button id="slow" aria-pressed="false">Slow motion</button>
+      <label class="slide">Height <input id="height" type="range" min="20" max="100" step="5" value="20"><output id="cm">20 cm</output></label>
+      <div class="seg" id="world" role="group" aria-label="Gravity"><button value="9.81" aria-pressed="true">Earth</button><button value="3.71" aria-pressed="false">Mars</button><button value="1.62" aria-pressed="false">Moon</button></div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <h2>The idea</h2>
+  <p>Six wooden struts float in a net of 24 stretchy cords. No strut touches another. When the frame lands, the cords stretch and spread the hit over a longer time, so the box in the middle should stop more gently.</p>
+  <p>NASA Ames has studied the same six-strut shape as a planetary lander in its SUPERball project. Mine is a small test version with 30 cm struts and a motion sensor in the box.</p>
+  <h2>What this can and can't tell you</h2>
+  <ul>
+    <li>The shape and sizes match my build plan. The cord stiffness, weights and rubber mat are estimates.</li>
+    <li>With these estimates, a drop from 40 cm or more on Earth squashes the frame so far that the box hits the mat, and most of the benefit is gone. Finding the real limit is part of the test.</li>
+    <li>The estimates are why the chart has no numbers. It shows the shape of the hit, not a result.</li>
+    <li>The real test drops both versions from 20 to 100 cm onto the same mat and compares what the sensor records.</li>
+  </ul>
+  <div class="links"><a href="../index.html#projects">All projects</a></div>
+</main>
+<footer><p>© 2026 Siddharth Bansal</p></footer>
+<script type="module" src="../assets/sim/tensegrity.js"></script>
+</body>
+</html>

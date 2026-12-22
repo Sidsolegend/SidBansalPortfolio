@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYRA v1 · Siddharth Bansal</title>
+<meta name="description" content="Take apart LYRA v1: a clip-on display for ordinary glasses, and the circuit board of a gesture ring.">
+<meta name="theme-color" content="#F0EEE6">
+<link rel="canonical" href="https://sidbansal.me/projects/lyra-v1.html">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sim/sim.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the text</a>
+<nav class="site-nav" aria-label="Primary"><div class="nav-inner">
+  <a href="../index.html" class="wordmark">Siddharth Bansal</a>
+  <a href="lyra.html" class="back">← LYRA case study</a>
+</div></nav>
+
+<div id="stage" data-label="3D model of LYRA v1 that can be taken apart">
+  <div id="load">Loading the model…</div>
+  <div class="title"><h1>LYRA v1</h1><p>The clip-on glasses module and the ring’s electronics. Take them apart.</p><span class="tag">Designed, being built</span></div>
+  <div class="panel">
+    <div class="seg" id="model" role="group" aria-label="Which part of LYRA"><button value="lyra1-glasses" data-eye="-150,250,130" aria-pressed="true">Glasses</button><button value="lyra1-ring" data-eye="170,-230,190" aria-pressed="false">Ring</button></div>
+    <output id="part" class="part" aria-live="polite">Tap a part to see what it is</output>
+    <div class="controls">
+      <button id="clear" aria-pressed="false">See through</button>
+      <label class="slide">Take apart <input id="apart" type="range" min="0" max="100" value="0"></label>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <h2>Glasses v1</h2>
+  <p>A small module that clips to the arm of ordinary glasses. A tiny screen inside shines through a mirror and a lens onto a half-mirror in front of your eye, so a line of text seems to float ahead of you. It's a teleprompter you control with the ring.</p>
+  <h2>Ring v1</h2>
+  <p>The wristband that came before it proved the gesture recognition. This ring moves the idea onto a circuit board about 2 cm across, with a motion sensor, a touch chip, a buzzer and Bluetooth.</p>
+  <p>You're seeing only the electronics. The ring's outer shape is based on "Guardians of Oa's Green Lantern Ring" from MakerWorld, which is licensed for personal use, so I can't share it here.</p>
+  <h2>Where it stands</h2>
+  <p>Both are designed and checked on a computer. The finished, tested LYRA is still the wristband in the <a href="lyra.html">case study</a>.</p>
+  <div class="links"><a href="lyra-v2.html">LYRA v2</a><a href="lyra.html">LYRA case study</a><a href="../index.html#projects">All projects</a></div>
+</main>
+<footer><p>© 2026 Siddharth Bansal</p></footer>
+<script type="module" src="../assets/sim/lyra.js"></script>
+</body>
+</html>

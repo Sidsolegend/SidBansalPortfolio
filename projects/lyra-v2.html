@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYRA v2 · Siddharth Bansal</title>
+<meta name="description" content="Take apart LYRA v2: full-frame display glasses and a slim touch ring, both still a concept.">
+<meta name="theme-color" content="#F0EEE6">
+<link rel="canonical" href="https://sidbansal.me/projects/lyra-v2.html">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sim/sim.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the text</a>
+<nav class="site-nav" aria-label="Primary"><div class="nav-inner">
+  <a href="../index.html" class="wordmark">Siddharth Bansal</a>
+  <a href="lyra.html" class="back">← LYRA case study</a>
+</div></nav>
+
+<div id="stage" data-label="3D model of LYRA v2 that can be taken apart">
+  <div id="load">Loading the model…</div>
+  <div class="title"><h1>LYRA v2</h1><p>Glasses that should pass as normal, and a slim ring. Take them apart.</p><span class="tag">Concept, not built</span></div>
+  <div class="panel">
+    <div class="seg" id="model" role="group" aria-label="Which part of LYRA"><button value="lyra2-glasses" data-eye="-190,-290,120" aria-pressed="true">Glasses</button><button value="lyra2-ring" data-eye="150,230,190" aria-pressed="false">Ring</button></div>
+    <output id="part" class="part" aria-live="polite">Tap a part to see what it is</output>
+    <div class="controls">
+      <button id="clear" aria-pressed="false">See through</button>
+      <label class="slide">Take apart <input id="apart" type="range" min="0" max="100" value="0"></label>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <h2>Glasses v2</h2>
+  <p>A full frame built around the wearer's own lenses. The screen and battery sit in the right arm. The circuit board, camera and speaker sit in the left. Two mirrors and a lens send the picture to a tiny mirror dot in front of the eye.</p>
+  <h2>Ring v2</h2>
+  <p>In v1 the board and battery stack up on top of the finger. In v2 the parts wrap around it, so the band is about 4 mm thick. The six raised lines are touch strings: swipe across them, or tap one.</p>
+  <h2>The goal</h2>
+  <p>Look at a lamp, see its name appear, and pinch to switch it on.</p>
+  <h2>Where it stands</h2>
+  <p>This is a concept that has been checked only in CAD. Nothing is printed, and several sizes are guesses until I measure them. The design and software were made with AI assistance.</p>
+  <div class="links"><a href="lyra-v1.html">LYRA v1</a><a href="lyra.html">LYRA case study</a><a href="../index.html#projects">All projects</a></div>
+</main>
+<footer><p>© 2026 Siddharth Bansal</p></footer>
+<script type="module" src="../assets/sim/lyra.js"></script>
+</body>
+</html>

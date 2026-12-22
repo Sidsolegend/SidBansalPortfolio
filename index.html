@@ -251,14 +251,14 @@
       "@type": "CreativeWork",
       "name": "CANIS",
       "url": "https://sidbansal.me/projects/canis.html",
-      "description": "Welfare-first behaviour robot for a fearful dog: Raspberry Pi 5 ArUco vision, an ESP32 arousal state machine with hysteresis and graded exposure levels, a ~1-second motion-watchdog fail-safe, and an Arduino treat dispenser. Rewards the dog for leaving a zone — never punishes.",
+      "description": "Welfare-first behaviour robot for a fearful dog: a YOLO dog detector on a Raspberry Pi 5, an ESP32 state machine, a safety filter that never drives towards the dog, a 1-second motion watchdog and an Arduino treat dispenser. Rewards calm behaviour — never punishes.",
       "creator": { "@id": "https://sidbansal.me/#person" }
     },
     {
       "@type": "CreativeWork",
       "name": "LYNX",
       "url": "https://sidbansal.me/projects/lynx.html",
-      "description": "SpotMicro-class 12-DOF quadruped (slated) based on Rune Harlyk's open-source SpotMicroESP32-Leika. Original work: a Raspberry Pi 5 to ESP32 UART bridge, a person-following vision state machine, and a 0.65x downsizing analysis with scaled STLs, torque math and an under-S$100 BOM.",
+      "description": "12-DOF quadruped, designed but not built yet, running on Rune Harlyk's open-source SpotMicroESP32-Leika firmware. A new small frame for MG90S servos, a Raspberry Pi 5 to ESP32 WiFi link, and person-following from an ESP32-CAM.",
       "isBasedOn": "https://github.com/runeharlyk/SpotMicroESP32-Leika",
       "creator": { "@id": "https://sidbansal.me/#person" }
     }
@@ -515,9 +515,9 @@
 
       <!-- LYNX — unbuilt quadruped: stays a sage text tile (no photo) -->
       <div class="gtile gtile-text proj-card-clickable" data-cat="robotics hardware" onclick="openModal('lynx')" tabindex="0" role="button" aria-label="Open LYNX project details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('lynx')}">
-        <span class="gt-eyebrow">Robotics · Slated</span>
+        <span class="gt-eyebrow">Robotics · Designed</span>
         <h3 class="gt-name">LYNX</h3>
-        <p class="gt-sub">12-DOF quadruped · solo · based on Rune Harlyk's open-source SpotMicroESP32-Leika · slated next.</p>
+        <p class="gt-sub">12-DOF quadruped · solo · based on Rune Harlyk's open-source SpotMicroESP32-Leika · designed, not built yet.</p>
       </div>
 
       <div class="gtile gtile-greige proj-card-clickable" data-cat="hardware ml" onclick="openModal('lyra')" tabindex="0" role="button" aria-label="Open LYRA project details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('lyra')}">
@@ -571,7 +571,7 @@
         <div class="gtile-cap">
           <p class="gtile-eyebrow">Robotics · Computer Vision</p>
           <h3 class="gtile-name">CANIS</h3>
-          <p class="gtile-sub">Welfare-first behaviour robot · ArUco vision · state machine</p>
+          <p class="gtile-sub">Welfare-first behaviour robot · dog detector · state machine</p>
         </div>
       </div>
 
@@ -601,6 +601,7 @@
     </div>
 
     <p class="case-links aos">Deep dives: <a href="projects/lyra.html">LYRA case study</a> · <a href="projects/canis.html">CANIS case study</a> · <a href="projects/lynx.html">LYNX case study</a></p>
+    <p class="case-links aos" style="margin-top:10px;">Try them in 3D: <a href="projects/lynx-sim.html">Drive LYNX</a> · <a href="projects/canis-sim.html">Drive CANIS</a> · <a href="projects/volans-sim.html">Fly VOLANS</a> · <a href="projects/tensegrity-sim.html">Drop TENSEGRITY</a> · <a href="projects/lyra-v1.html">LYRA v1</a> · <a href="projects/lyra-v2.html">LYRA v2</a></p>
 
     <!-- OTHER PROJECTS -->
       <div style="margin-top:52px;">
@@ -649,17 +650,17 @@
         <div style="background:#F0EEE6; border:1px solid #E2DFD5; border-radius:20px; overflow:hidden;">
           <div class="proj-group-label">Current</div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
-            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">VOLANS</strong> — Caltech M4-inspired micro drone that flies, lands, and drives on its ring-prop wheels, with an onboard camera</span>
+            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">VOLANS</strong> — Caltech M4-inspired micro drone that flies, lands, and drives on its ring-prop wheels, with an onboard camera. <a href="projects/volans-sim.html" style="color:#141413; font-weight:600;">Fly it in 3D</a></span>
             <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Robotics · CAD design in progress</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
-            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">TENSEGRITY</strong> — SUPERball-inspired tensegrity lander testbed: instrumented drop tests against a rigid-box control</span>
+            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">TENSEGRITY</strong> — SUPERball-inspired tensegrity lander testbed: instrumented drop tests against a rigid-box control. <a href="projects/tensegrity-sim.html" style="color:#141413; font-weight:600;">Drop it in 3D</a></span>
             <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Space robotics · Current</span>
           </div>
           <div class="proj-group-label">Slated next</div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
-            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">LYNX</strong> — 12-DOF quadruped robot with person-following autonomy, built on an open-source SpotMicro base</span>
-            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Solo · After VOLANS &amp; TENSEGRITY</span>
+            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">LYNX</strong> — 12-DOF quadruped robot with person-following autonomy, built on an open-source SpotMicro base. <a href="projects/lynx-sim.html" style="color:#141413; font-weight:600;">Drive it in 3D</a></span>
+            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Solo · Designed, not built yet</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px;">
             <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">ORPHEUS</strong> — closed-loop acoustic levitation manipulator, studying how little hardware programmable control needs</span>
@@ -1017,23 +1018,24 @@ const PROJECTS = {
   lynx: {
     title: 'LYNX',
     subtitle: '12-DOF Quadruped Robot — Solo Build',
-    status: 'Slated · after VOLANS & TENSEGRITY',
+    status: 'Designed · Not built yet',
     grad: 'linear-gradient(135deg, #141413 0%, #1b1e16 60%, #2a2e22 100%)',
     statusColor: '#C8CDB0',
-    desc: 'SpotMicro-class 12-DOF quadruped, built on Rune Harlyk\'s open-source (MIT) SpotMicroESP32-Leika platform. My original work on top: the Raspberry Pi 5 ↔ ESP32 UART bridge, a person-following vision state machine, and a full 0.65× downsizing analysis — scaled STL set, torque math, and an under-S$100 BOM sized to an 18-hour print budget.',
+    desc: 'SpotMicro-class 12-DOF quadruped, built on Rune Harlyk\'s open-source (MIT) SpotMicroESP32-Leika platform. On top of that: a new small frame for MG90S servos, a WiFi link between a Raspberry Pi 5 and the ESP32, and a person-following state machine that watches through an ESP32-CAM. 202 automated tests pass on a computer. Nothing has run on a real board yet.',
     specs: [
       ['Base platform', 'SpotMicroESP32-Leika — Rune Harlyk (open source, MIT)'],
       ['DOF', '12 — 3 per leg'],
-      ['Compute', 'Raspberry Pi 5 + ESP32 · UART bridge'],
-      ['Autonomy', 'Person-following vision state machine (designed)'],
-      ['Downsizing', '0.65× scaled STLs · torque math · <S$100 BOM'],
-      ['Status', 'Solo · slated next'],
+      ['Compute', 'Raspberry Pi 5 + ESP32 + ESP32-CAM · WiFi'],
+      ['Autonomy', 'Person-following state machine (tested in simulation)'],
+      ['Frame', '9 printed parts · 12 MG90S servos'],
+      ['Status', 'Solo · designed, not built yet'],
     ],
-    tags: ['ESP32', 'Raspberry Pi 5', 'Computer Vision', 'UART', '3D Printing'],
+    tags: ['ESP32', 'Raspberry Pi 5', 'Computer Vision', 'WiFi', '3D Printing'],
     github: 'https://github.com/Sidsolegend',
     githubLabel: 'GitHub (Private)',
     live: null,
     page: 'projects/lynx.html',
+    sims: [['projects/lynx-sim.html', 'Drive it in 3D']],
   },
   fire: {
     title: 'FIRE',
@@ -1062,20 +1064,21 @@ const PROJECTS = {
     status: 'Built · Working',
     grad: 'linear-gradient(135deg, #141413 0%, #1f2318 55%, #303526 100%)',
     statusColor: '#C8CDB0',
-    desc: 'A behaviour-shaping robot built for my fearful dog, Shifu. A Raspberry Pi 5 tracks position with ArUco marker vision, an ESP32 runs an arousal state machine with hysteresis and graded exposure levels, and an Arduino drives the treat dispenser. CANIS rewards Shifu for choosing to leave a zone — it never punishes, and never advances exposure at low levels. A ~1-second motion watchdog halts everything if the vision feed stalls.',
+    desc: 'A behaviour-shaping robot built for my fearful dog, Shifu. A Raspberry Pi 5 finds him with a dog detector, an ESP32 decides what to do, and an Arduino drives the motors and treat dispenser. CANIS rewards Shifu for settling on his mat, leaving a spot he shouldn\'t be in, or going quiet after barking. It never punishes and never drives towards him. A 1-second watchdog stops the motors if the ESP32 goes quiet.',
     specs: [
       ['Subject', 'Shifu (the dog)'],
-      ['Perception', 'Raspberry Pi 5 · ArUco marker tracking'],
-      ['Behaviour logic', 'ESP32 arousal state machine · hysteresis · graded exposure'],
-      ['Fail-safe', '~1 s motion watchdog'],
+      ['Perception', 'Raspberry Pi 5 · YOLO dog detector · bark detector'],
+      ['Behaviour logic', 'ESP32 state machine · PLACE, GUARD and PLAY modes'],
+      ['Fail-safe', '1 s motion watchdog'],
       ['Dispenser', 'Arduino-driven treat mechanism'],
-      ['Principle', 'Rewards leaving a zone — never punishes'],
+      ['Principle', 'Rewards calm choices — never punishes'],
     ],
-    tags: ['Raspberry Pi 5', 'ESP32', 'Arduino', 'OpenCV · ArUco', 'State Machines'],
-    github: 'https://github.com/Sidsolegend',
-    githubLabel: 'GitHub (Private)',
+    tags: ['Raspberry Pi 5', 'ESP32', 'Arduino', 'YOLO · OpenCV', 'State Machines'],
+    github: 'https://github.com/Sidsolegend/CANIS',
+    githubLabel: 'GitHub',
     live: null,
     page: 'projects/canis.html',
+    sims: [['projects/canis-sim.html', 'Drive it in 3D']],
   },
   lyra: {
     title: 'LYRA',
@@ -1083,7 +1086,7 @@ const PROJECTS = {
     status: 'Built · Working',
     grad: 'linear-gradient(135deg, #141413 0%, #191c15 55%, #272b20 100%)',
     statusColor: '#C8CDB0',
-    desc: 'Wrist-worn wearable that turns hand gestures into media control. An MPU-6050 IMU on an ESP32-C3 feeds an on-device two-stage classifier — a rule gate followed by a decision tree over 9 IMU features — which emits BLE-HID media commands. A Flutter app handles per-user calibration, and a bridge mode drives a LEGO EV3 robot arm. Cross-user (leave-one-subject-out): 79% accuracy overall, 99% on flick, 10% false-positive rate, on a 419-sample, 4-subject dataset with a reproducible analysis pipeline.',
+    desc: 'Wrist-worn wearable that turns hand gestures into media control. An MPU-6050 IMU on an ESP32-C3 feeds an on-device two-stage classifier — a rule gate followed by a decision tree over 9 IMU features — which emits BLE-HID media commands. A Flutter app handles per-user calibration, and a bridge mode drives a LEGO EV3 robot arm. Cross-user (leave-one-subject-out): 79% accuracy overall, 99% on flick, 10% false-positive rate, on a 419-sample, 4-subject dataset with a reproducible analysis pipeline. Next up: a ring and glasses.',
     specs: [
       ['MCU', 'ESP32-C3 (RISC-V)'],
       ['IMU', 'MPU-6050 · 6-axis accel + gyro'],
@@ -1094,10 +1097,11 @@ const PROJECTS = {
       ['Recognition', 'CREST Gold Award (British Science Association) · preprint on Zenodo · submitted to IEEE Sensors Journal'],
     ],
     tags: ['ESP32-C3', 'MPU-6050', 'BLE-HID', 'Decision Tree', 'Flutter', 'LEGO EV3'],
-    github: 'https://github.com/Sidsolegend',
-    githubLabel: 'GitHub (Private)',
+    github: 'https://github.com/Sidsolegend/LYRA',
+    githubLabel: 'GitHub',
     live: null,
     page: 'projects/lyra.html',
+    sims: [['projects/lyra-v1.html', 'v1 in 3D'], ['projects/lyra-v2.html', 'v2 in 3D']],
   },
   clarity: {
     title: 'Clarity',
@@ -1133,6 +1137,7 @@ const PROJECTS = {
       ['Status', 'CAD design in progress'],
     ],
     tags: ['Fusion 360', 'KiCad', 'Quadrotor', 'Multimodal Robotics', '3D Printing'],
+    sims: [['projects/volans-sim.html', 'Fly it in 3D']],
     github: null,
     live: null,
   },
@@ -1152,8 +1157,8 @@ const PROJECTS = {
       ['Verification', 'Differential test — byte-for-byte core equivalence'],
     ],
     tags: ['Verilog', 'RISC-V', 'RV32IM', 'CPU Pipeline', 'FPGA', 'Computer Architecture'],
-    github: 'https://github.com/Sidsolegend',
-    githubLabel: 'GitHub (Private)',
+    github: 'https://github.com/Sidsolegend/riscv-cpu',
+    githubLabel: 'GitHub',
     live: null,
   },
 };
@@ -1182,6 +1187,7 @@ function openModal(key) {
 
   let links = '';
   if (p.page) links += `<a href="${p.page}" style="font-size:14px; font-weight:600; color:#F0EEE6; text-decoration:none; background:#141413; padding:12px 24px; border-radius:12px;">Full case study →</a>`;
+  for (const [href, label] of p.sims ?? []) links += `<a href="${href}" style="font-size:14px; font-weight:600; color:#141413; text-decoration:none; background:#C8CDB0; padding:12px 24px; border-radius:12px;">${label}</a>`;
   if (p.github) links += `<a href="${p.github}" target="_blank" rel="noopener noreferrer" style="font-size:14px; font-weight:500; color:#141413; text-decoration:none; background:#E7E3D9; padding:11px 22px; border-radius:980px;">${p.githubLabel}</a>`;
   if (p.live) links += `<a href="${p.live}" target="_blank" rel="noopener noreferrer" style="font-size:14px; font-weight:500; color:#F0EEE6; text-decoration:none; background:#141413; padding:12px 24px; border-radius:12px;">${p.liveLabel}</a>`;
   document.getElementById('modal-links').innerHTML = links;
