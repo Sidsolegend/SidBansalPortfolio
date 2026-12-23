@@ -210,6 +210,17 @@
     a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline:2px solid #141413; outline-offset:3px; }
     #contact a:focus-visible, footer a:focus-visible, #modal-close:focus-visible { outline-color:#F0EEE6; }
     .gtile.is-hidden { display:none; }
+    .more summary { display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border:1px solid #141413; border-radius:980px; font-size:14px; font-weight:600; color:#141413; cursor:pointer; list-style:none; }
+    .more summary::-webkit-details-marker { display:none; }
+    .more summary::after { content:'+'; margin-left:10px; }
+    .more[open] summary::after { content:'\2212'; }
+    .more summary:hover { background:#141413; color:#F0EEE6; }
+    .more summary:focus-visible { outline:2px solid #141413; outline-offset:3px; }
+    .more { margin-top:24px; }
+    .more[open] summary { margin-bottom:28px; }
+    .more-story { position:relative; margin:0 0 36px 80px; }
+    .more-story[open] { margin-left:0; }
+    .more-story[open] summary { margin-left:80px; }
     #menu-btn { display:none; background:none; border:1px solid #E2DFD5; border-radius:10px; padding:8px 14px; cursor:pointer; font-size:13.5px; font-weight:600; color:#141413; font-family:inherit; }
     #mobile-menu { display:none; position:fixed; top:64px; left:0; right:0; z-index:99; background:rgba(240,238,230,0.97); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-bottom:1px solid #E2DFD5; padding:10px 24px 18px; }
     #mobile-menu.open { display:block; }
@@ -340,7 +351,7 @@
     <div style="max-width:1120px; margin:0 auto;">
       <h2 class="sr-only">About</h2>
       <div id="bio-card" style="background:#C8CDB0; border-radius:40px; padding:clamp(40px,6vw,72px); transform-origin:center top; will-change:transform, border-radius;">
-        <p class="serif" style="max-width:820px; font-size:clamp(1.2rem, 2.4vw, 1.65rem); color:#141413; line-height:1.5; font-weight:400; letter-spacing:-0.01em; text-wrap:pretty;">I started building with Lego at 6 and now build robots on my own, including a 12-DOF quadruped — less about choosing projects and more about gradually pushing what I could make. Now in Year 2 of the IB Diploma at GIIS Singapore, aiming to become a robotics engineer and applying to robotics and electrical &amp; computer engineering programs across the US, UK, and Canada.</p>
+        <p class="serif" style="max-width:820px; font-size:clamp(1.2rem, 2.4vw, 1.65rem); color:#141413; line-height:1.5; font-weight:400; letter-spacing:-0.01em; text-wrap:pretty;">I started building with Lego at 6 and now build robots on my own, including a 12-DOF quadruped that's in progress — less about choosing projects and more about gradually pushing what I could make. Now in Year 2 of the IB Diploma at GIIS Singapore, aiming to become a robotics engineer and applying to robotics and electrical &amp; computer engineering programs across the US, UK, and Canada.</p>
       </div>
     </div>
   </section>
@@ -564,7 +575,7 @@
         </div>
       </div>
 
-      <div class="gtile gtile-greige proj-card-clickable" data-cat="robotics ml" onclick="openModal('canis')" tabindex="0" role="button" aria-label="Open CANIS project details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('canis')}">
+      <div class="gtile gtile-greige proj-card-clickable" data-cat="robotics ml hardware" onclick="openModal('canis')" tabindex="0" role="button" aria-label="Open CANIS project details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('canis')}">
         <div class="gtile-media" style="aspect-ratio:1/1;">
           <img src="assets/projects/canis-final.webp" alt="The finished CANIS robot — ESP32, ultrasonic sensors and wiring mounted on a yellow chassis" width="1600" height="1200" loading="lazy" decoding="async">
         </div>
@@ -586,22 +597,10 @@
         </div>
       </div>
 
-      <div class="gtile gtile-cream proj-card-clickable" data-cat="robotics hardware" onclick="openModal('canis')" tabindex="0" role="button" aria-label="Open CANIS project details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('canis')}">
-        <div class="gtile-media" style="aspect-ratio:4/3;">
-          <img src="assets/projects/canis-cad.webp" alt="CAD render of CANIS — treat-dispenser hopper and electronics deck under a translucent shell, with drive wheels" width="1000" height="820" loading="lazy" decoding="async">
-        </div>
-        <div class="gtile-cap">
-          <p class="gtile-eyebrow">CAD · Mechanical</p>
-          <h3 class="gtile-name">CANIS</h3>
-          <p class="gtile-sub">Multi-controller architecture · treat dispenser</p>
-        </div>
-      </div>
-
-
     </div>
 
     <p class="case-links aos">Deep dives: <a href="projects/lyra.html">LYRA case study</a> · <a href="projects/canis.html">CANIS case study</a> · <a href="projects/lynx.html">LYNX case study</a></p>
-    <p class="case-links aos" style="margin-top:10px;">Try them in 3D: <a href="projects/lynx-sim.html">Drive LYNX</a> · <a href="projects/canis-sim.html">Drive CANIS</a> · <a href="projects/volans-sim.html">Fly VOLANS</a> · <a href="projects/tensegrity-sim.html">Drop TENSEGRITY</a> · <a href="projects/lyra-v1.html">LYRA v1</a> · <a href="projects/lyra-v2.html">LYRA v2</a></p>
+    <p class="case-links aos" style="margin-top:10px;">Try them in 3D: <a href="projects/lynx-sim.html">Drive LYNX</a> · <a href="projects/canis-sim.html">Drive CANIS</a> · <a href="projects/volans-sim.html">Fly VOLANS</a> · <a href="projects/tensegrity-sim.html">Drop TENSEGRITY</a> · <a href="projects/lyra-v1.html">LYRA v1</a> · <a href="projects/lyra-v2.html">LYRA v2</a> · <a href="projects/riscv-sim.html">Step through the CPU</a> · <a href="projects/orpheus-sim.html">Move ORPHEUS</a></p>
 
     <!-- OTHER PROJECTS -->
       <div style="margin-top:52px;">
@@ -663,7 +662,7 @@
           </div>
           <div class="proj-group-label">Slated next</div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px;">
-            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">ORPHEUS</strong> — closed-loop acoustic levitation manipulator, studying how little hardware programmable control needs</span>
+            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">ORPHEUS</strong> — closed-loop acoustic levitation manipulator, studying how little hardware programmable control needs. <a href="projects/orpheus-sim.html" style="color:#141413; font-weight:600;">Move it in 3D</a></span>
             <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">After VOLANS &amp; TENSEGRITY</span>
           </div>
         </div>
@@ -768,14 +767,6 @@
         <p class="ai-text">USD 1,200 Grant · Awarded to build and deploy FIRE</p>
       </div>
       <div class="award-item">
-        <span class="award-label">ICHC · 2026</span>
-        <p class="ai-text">Intl. Chemistry Competition — Bronze · Final Round</p>
-      </div>
-      <div class="award-item">
-        <span class="award-label">GIIS Ideate · 2024</span>
-        <p class="ai-text">3rd Place · Inter-school innovation competition (Ahmedabad)</p>
-      </div>
-      <div class="award-item">
         <span class="award-label">Real World Challenges · Grade 10</span>
         <p class="ai-text">1st Place · Maze-navigating robot</p>
       </div>
@@ -784,26 +775,39 @@
         <p class="ai-text">Euclid Competition — 2nd in School</p>
       </div>
       <div class="award-item">
-        <span class="award-label">Intl. Business Olympiad · 2026</span>
-        <p class="ai-text">Bronze · Finals (Top 5 regional)</p>
-      </div>
-      <div class="award-item">
-        <span class="award-label">Aeroforge · 2024</span>
-        <p class="ai-text">Honorary Mention · CAD design of an aircraft</p>
-      </div>
-      <div class="award-item">
-        <span class="award-label">APJ Abdul Kalam Award · 2025</span>
-        <p class="ai-text">Academic Excellence in IGCSE, 2nd Prize</p>
-      </div>
-      <div class="award-item">
-        <span class="award-label">Global Future Ready Scholarship · 2025</span>
-        <p class="ai-text">GSF Group merit scholarship (IGCSE performance)</p>
-      </div>
-      <div class="award-item">
         <span class="award-label">Hackathon · Grade 11</span>
         <p class="ai-text">Sign Language Converter — 1st Place (Team)</p>
       </div>
+      <div class="award-item">
+        <span class="award-label">ICHC · 2026</span>
+        <p class="ai-text">Intl. Chemistry Competition — Bronze · Final Round</p>
+      </div>
+      <div class="award-item">
+        <span class="award-label">Intl. Business Olympiad · 2026</span>
+        <p class="ai-text">Bronze · Finals (Top 5 regional)</p>
+      </div>
     </div>
+    <details class="more">
+      <summary>Show 4 more awards</summary>
+      <div class="award-list">
+        <div class="award-item">
+          <span class="award-label">GIIS Ideate · 2024</span>
+          <p class="ai-text">3rd Place · Inter-school innovation competition (Ahmedabad)</p>
+        </div>
+        <div class="award-item">
+          <span class="award-label">Aeroforge · 2024</span>
+          <p class="ai-text">Honorary Mention · CAD design of an aircraft</p>
+        </div>
+        <div class="award-item">
+          <span class="award-label">APJ Abdul Kalam Award · 2025</span>
+          <p class="ai-text">Academic Excellence in IGCSE, 2nd Prize</p>
+        </div>
+        <div class="award-item">
+          <span class="award-label">Global Future Ready Scholarship · 2025</span>
+          <p class="ai-text">GSF Group merit scholarship (IGCSE performance)</p>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -884,6 +888,8 @@
     <div style="position:relative; max-width:720px; margin:0 auto;">
       <div style="position:absolute; left:20px; top:8px; bottom:8px; width:1px; background:linear-gradient(to bottom, rgba(110,115,85,0), rgba(110,115,85,0.35) 10%, rgba(110,115,85,0.35) 90%, rgba(110,115,85,0)); pointer-events:none;"></div>
 
+      <details class="more more-story">
+      <summary>Show 2020 to early 2026</summary>
       <div style="position:relative; display:flex; gap:40px; padding-bottom:52px;">
         <div style="flex:none; width:40px; display:flex; flex-direction:column; align-items:center;">
           <div style="width:9px; height:9px; border-radius:50%; background:#6E7355; border:2px solid #E7E3D9; box-shadow:0 0 0 3px rgba(110,115,85,0.15); margin-top:5px; flex:none;"></div>
@@ -939,6 +945,7 @@
           <p style="font-size:14px; color:#5F5E57; margin-top:6px; line-height:1.65;">Founded the Applied Physics Club, started the IBDP, and secured a USD 1,200 IB Global Youth Action Fund grant to build the FIRE platform.</p>
         </div>
       </div>
+      </details>
 
       <div style="position:relative; display:flex; gap:40px; padding-bottom:52px;">
         <div style="flex:none; width:40px; display:flex; flex-direction:column; align-items:center;">
@@ -1158,6 +1165,7 @@ const PROJECTS = {
     ],
     tags: ['Verilog', 'RISC-V', 'RV32IM', 'CPU Pipeline', 'FPGA', 'Computer Architecture'],
     github: 'https://github.com/Sidsolegend/riscv-cpu',
+    sims: [['projects/riscv-sim.html', 'Step through it in 3D']],
     githubLabel: 'GitHub',
     live: null,
   },

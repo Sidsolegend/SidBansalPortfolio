@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move ORPHEUS · Siddharth Bansal</title>
+<meta name="description" content="Hold a bead in mid-air with sound, move it up and down, and find out when it falls.">
+<meta name="theme-color" content="#F0EEE6">
+<link rel="canonical" href="https://sidbansal.me/projects/orpheus-sim.html">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sim/sim.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the text</a>
+<nav class="site-nav" aria-label="Primary"><div class="nav-inner">
+  <a href="../index.html" class="wordmark">Siddharth Bansal</a>
+  <a href="../index.html#projects" class="back">← All projects</a>
+</div></nav>
+
+<div id="stage" data-label="3D model of two facing arrays of small speakers with a bead floating between them">
+  <div id="load">Loading the model…</div>
+  <div class="title"><h1>ORPHEUS</h1><p>Hold a bead in mid-air with sound, then move it.</p><span class="tag">Simulation, not built yet</span></div>
+  <div class="readout"><dl><dt>Bead</dt><dd id="state">Floating</dd><dt>Moved</dt><dd id="moved">0.0 mm</dd><dt>Phase</dt><dd id="phase">0°</dd></dl></div>
+  <div class="panel">
+    <span></span>
+    <div class="controls">
+      <button id="back">Reset bead</button>
+      <button id="inside" aria-pressed="false">See through</button>
+      <button id="auto" aria-pressed="false">Up and down</button>
+      <label class="slide">Height <input id="height" type="range" min="-8" max="8" step="0.1" value="0"><output id="mm">+0.0 mm</output></label>
+      <div class="seg" id="count" role="group" aria-label="Number of speakers"><button value="36" aria-pressed="true">36 speakers</button><button value="24" aria-pressed="false">24</button><button value="12" aria-pressed="false">12</button></div>
+      <div class="seg" id="steps" role="group" aria-label="Phase steps per cycle"><button value="1024" aria-pressed="true">1024 steps</button><button value="8" aria-pressed="false">8</button><button value="4" aria-pressed="false">4</button><button value="2" aria-pressed="false">2</button></div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <h2>How it holds the bead</h2>
+  <p>Two bowls of small 40 kHz speakers face each other. Their sound meets in the middle and makes a pattern that stands still, with loud bands and quiet gaps. You can't hear it. A light foam bead gets pushed into a quiet gap and stays there.</p>
+  <p>The green bands show where the sound is loud. The black ring shows where the bead is meant to be.</p>
+  <h2>How it moves</h2>
+  <p>Delaying one bowl slightly slides the whole pattern up or down, and the bead goes with it. One full cycle of delay moves it by one gap, about 5 mm.</p>
+  <p>Try 2 steps and move the height. Each step is now half a gap, so the bead is left on a loud band and falls. With 12 speakers the hold is weaker, and it can fall at 4 steps too.</p>
+  <h2>The question I want to answer</h2>
+  <p>Similar machines use 72 speakers, or control 49 of them one by one. Mine is designed for 36 speakers and only two signals. I want to find out how far I can cut that down before it stops working.</p>
+  <h2>What this can and can't tell you</h2>
+  <ul>
+    <li>The bowls, speaker positions and spacing come from my design files. The sound pattern is worked out from all the speakers.</li>
+    <li>How loud each speaker is, is an estimate. So I can't yet say that 12 speakers will really hold a bead.</li>
+    <li>It leaves out air currents, echoes and differences between speakers. The bead moves about six times faster here than I plan for the real one.</li>
+    <li>The real one will also use a camera to check where the bead is. That isn't in this simulation.</li>
+  </ul>
+  <div class="links"><a href="../index.html#projects">All projects</a></div>
+</main>
+<footer><p>© 2026 Siddharth Bansal</p></footer>
+<script type="module" src="../assets/sim/orpheus.js"></script>
+</body>
+</html>

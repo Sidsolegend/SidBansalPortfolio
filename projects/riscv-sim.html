@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside my RISC-V CPU · Siddharth Bansal</title>
+<meta name="description" content="Step a program through the five stages of a processor I built and watch every register change.">
+<meta name="theme-color" content="#F0EEE6">
+<link rel="canonical" href="https://sidbansal.me/projects/riscv-sim.html">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sim/sim.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the text</a>
+<nav class="site-nav" aria-label="Primary"><div class="nav-inner">
+  <a href="../index.html" class="wordmark">Siddharth Bansal</a>
+  <a href="../index.html#projects" class="back">← All projects</a>
+</div></nav>
+
+<div id="stage" data-label="3D board with the five stages of a processor. Instructions slide from Fetch to Save as the program runs">
+  <div id="load">Loading the processor…</div>
+  <div class="title"><h1>RISC-V CPU</h1><p>Watch a program run inside the processor I built.</p><span class="tag">Matches the real design every cycle</span></div>
+  <div class="readout"><dl><dt>Clock cycles</dt><dd id="cycles">0</dd><dt>Instructions done</dt><dd id="finished">0</dd><dt>Cycles for each</dt><dd id="each">–</dd></dl></div>
+  <div class="panel">
+    <p class="part" id="what" role="status">Press Step to run one clock cycle.</p>
+    <div class="controls">
+      <button id="step">Step</button>
+      <button id="run" class="main">Run</button>
+      <button id="again">Restart</button>
+      <div class="seg" id="speed" role="group" aria-label="Speed"><button value="1.5" aria-pressed="true">Slow</button><button value="8" aria-pressed="false">Fast</button><button value="60" aria-pressed="false">Faster</button></div>
+      <div class="seg" id="prog" role="group" aria-label="Program"><button value="hello" aria-pressed="true">Hello</button><button value="fib" aria-pressed="false">Fibonacci</button><button value="sum" aria-pressed="false">Add 1 to 10</button></div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <h2>What you're looking at</h2>
+  <p>A processor runs one tiny instruction after another. Mine splits each one into five steps, like an assembly line, so it can work on up to five instructions at once.</p>
+  <ul>
+    <li><strong>Fetch</strong> reads the next instruction from the program.</li>
+    <li><strong>Decode</strong> works out what it means and looks up the numbers it needs.</li>
+    <li><strong>Execute</strong> does the maths.</li>
+    <li><strong>Memory</strong> reads or writes a value, if the instruction needs to.</li>
+    <li><strong>Save</strong> puts the result in a register, which is a small, fast slot for one number.</li>
+  </ul>
+  <h2>The three hard parts</h2>
+  <ul>
+    <li><strong>Orange wire.</strong> An instruction needs a result that hasn't been saved yet. The chip sends it straight back to Execute, so nothing has to wait.</li>
+    <li><strong>An empty stage.</strong> Sometimes a number is still being read from memory. The next instruction waits one cycle, which leaves a gap in the line.</li>
+    <li><strong>A red tile.</strong> The program jumps somewhere else. The instructions already lined up behind the jump are wrong, so they get thrown away.</li>
+  </ul>
+  <h2>Is it the real thing?</h2>
+  <p>The processor is written in Verilog and runs on a real chip, a Tang Nano 9K board. This page is a copy of its five-stage version in JavaScript. I ran seven test programs on both and compared every register and all of the memory after every clock cycle. They matched every time.</p>
+  <p>The programs here are the same ones in the project, turned into machine code by an assembler I wrote. The 3D board is just a way to show it. It isn't what the chip looks like.</p>
+  <div class="links"><a href="https://github.com/Sidsolegend/riscv-cpu">Code on GitHub</a><a href="../index.html#projects">All projects</a></div>
+</main>
+<footer><p>© 2026 Siddharth Bansal</p></footer>
+<script type="module" src="../assets/sim/riscv.js"></script>
+</body>
+</html>
