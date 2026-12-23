@@ -13,10 +13,11 @@ const NAMES = ['Fetch', 'Decode', 'Execute', 'Memory', 'Save'];
 const FONT = "'General Sans',system-ui,sans-serif", MONO = 'ui-monospace,Menlo,Consolas,monospace';
 
 const tall = $('stage').clientWidth < $('stage').clientHeight;
-const PITCH = tall ? 47 : 54;
-const pad = i => tall ? [-29, (2 - i) * PITCH] : [(i - 2) * PITCH, -26];
-const unit = i => tall ? [26, (2 - i) * PITCH] : [(i - 2) * PITCH, 22];
-const stage = createStage(tall ? { size: 150, eye: [0, -158, 335], target: [0, -40, 0] } : { size: 190, eye: [0, -175, 285], target: [0, -8, 0] });
+const PITCH = 54;
+// on a phone the stages run down the left and the chips sit two to a row beside them
+const pad = i => tall ? [-53, (2 - i) * 30] : [(i - 2) * PITCH, -26];
+const unit = i => tall ? [i === 4 ? 26 : i % 2 * 52, 49 - (i >> 1) * 49] : [(i - 2) * PITCH, 22];
+const stage = createStage(tall ? { size: 150, eye: [0, -84, 280], target: [0, -24, 0] } : { size: 190, eye: [0, -175, 285], target: [0, -8, 0] });
 if (stage) document.fonts.load('600 20px "General Sans"').catch(() => {}).then(start);
 
 function start() {
@@ -38,16 +39,16 @@ function start() {
   };
 
   // board, stage pads and the chips behind them
-  slab(tall ? 118 : 5 * PITCH + 14, tall ? 5 * PITCH + 12 : 118, 4, '#5F6A4E', 0, tall ? 0 : -1, -4);
+  slab(tall ? 164 : 5 * PITCH + 14, tall ? 154 : 118, 4, '#5F6A4E', 0, tall ? 0 : -1, -4);
   const pads = NAMES.map((n, i) => {
-    const [x, y] = pad(i), o = slab(48, 34, 1.2, '#4B5540', x, y);
-    label(48, 8, [x, y + 12, 1.3]).draw(g => write(g, n, 24, 4, 5, CREAM));
+    const [x, y] = pad(i), o = slab(48, tall ? 28 : 34, 1.2, '#4B5540', x, y);
+    label(48, 8, [x, y + (tall ? 10 : 12), 1.3]).draw(g => write(g, n, 24, 4, 5, CREAM));
     return o;
   });
   const chip = i => {
-    const [x, y] = unit(i), o = slab(48, 44, 5, DARK, x, y, 1);
-    for (let k = 0; k < 8; k++) for (const s of [-1, 1]) slab(3, 2.4, 2.4, '#B4B7B0', x - 19.2 + k * 5.5, y + s * 22.8, 0);
-    return { o, ...label(48, 44, [x, y, 6.1]) };
+    const [x, y] = unit(i), w = tall && i === 4 ? 100 : 48, o = slab(w, 44, 5, DARK, x, y, 1);
+    const n = Math.floor(w / 6); for (let k = 0; k < n; k++) for (const s of [-1, 1]) slab(3, 2.4, 2.4, '#B4B7B0', x + (k - (n - 1) / 2) * 5.5, y + s * 22.8, 0);
+    return { o, ...label(w, 44, [x, y, 6.1]) };
   };
   const [code, regs, math, ram, screen] = [0, 1, 2, 3, 4].map(chip);
   // two wires that light up when a result is sent straight back to Execute
@@ -58,7 +59,7 @@ function start() {
   });
 
   let cpu, used = [], name = 'hello', tiles = new Map(), last = {}, going = false, speed = 1.5, owed = 0, over = false, ram0 = '';
-  const spot = i => { const [x, y] = pad(i); return new THREE.Vector3(x, y - 4, 3.2); };
+  const spot = i => { const [x, y] = pad(i); return new THREE.Vector3(x, y - (tall ? 5 : 4), 3.2); };
   function tile(t, i) {
     const g = new THREE.Group(), color = COLORS[t.id % COLORS.length], s = solid(new THREE.BoxGeometry(44, 17, 3), material(color)); g.add(s);
     label(44, 17, [0, 0, 1.6], g).draw(c => { write(c, text(t.d, t.pc), 22, 7, 5.2, INKS, { mono: true, fit: 41 }); write(c, 'line ' + ((t.pc >>> 2) + 1), 22, 13.2, 3.4, '#4A4A44'); });
@@ -107,11 +108,11 @@ function start() {
       if (!ram0) return write(g, 'not needed', 24, 24, 5, '#6C7060');
       write(g, ram0[0], 24, 18, 4.6, '#A8AD90', { fit: 43 }); write(g, ram0[1], 24, 29, 8, CREAM, { fit: 43 });
     });
-    screen.draw(g => {
+    screen.draw((g, w) => {
       write(g, 'Screen', 3, 5, 4, '#A8AD90', { align: 'left' });
-      const rows = cpu.out.split('\n').flatMap(l => l.match(/.{1,17}/g) ?? ['']).slice(-5);
-      if (!cpu.out) return write(g, 'nothing yet', 24, 24, 5, '#6C7060');
-      rows.forEach((l, i) => write(g, l, 3, 14 + i * 6, 4.1, '#D8E3B4', { align: 'left', mono: true, fit: 43 }));
+      const rows = cpu.out.split('\n').flatMap(l => l.match(tall ? /.{1,38}/g : /.{1,17}/g) ?? ['']).slice(-5);
+      if (!cpu.out) return write(g, 'nothing yet', w / 2, 24, 5, '#6C7060');
+      rows.forEach((l, i) => write(g, l, 3, 14 + i * 6, 4.1, '#D8E3B4', { align: 'left', mono: true, fit: w - 5 }));
     });
   }
   const seen = {}; function decodeAt(n) { return seen[name + n] ??= new Cpu(cpu.prog.slice(n, n + 1)).fetch.d; }

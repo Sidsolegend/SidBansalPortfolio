@@ -5,7 +5,8 @@ const DT = 1 / 120, SUB = 32, LIFT = 110;           // LIFT puts the focus this 
 const RATE = 6, REACH = 8;                          // mm/s and mm. The real one is set to move about 1 mm/s
 const RINGS = { 36: [1, 2], 24: [2], 12: [1] };
 
-const stage = createStage({ size: 130, eye: [62, -205, 142], target: [0, 0, 104], cell: 20 });
+const tall = $('stage').clientWidth < $('stage').clientHeight;      // on a phone, lift the rig clear of the buttons
+const stage = createStage({ size: 130, eye: tall ? [66, -218, 122] : [62, -205, 142], target: [0, 0, tall ? 82 : 104], cell: 20 });
 if (stage) loadModel('../assets/sim/orpheus.bin').then(start, () => note('The model did not load. Try reloading the page.'));
 
 function start([cap]) {
