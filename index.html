@@ -189,15 +189,13 @@
       #menu-btn { display: inline-block; }
       .hero { padding-left: 24px !important; padding-right: 24px !important; }
       .hero-grid { grid-template-columns: 1fr; gap: 28px; align-items: start; }
-      section { padding-top: 76px !important; padding-bottom: 76px !important; padding-left: 24px !important; padding-right: 24px !important; }
+      section { padding-top: 56px !important; padding-bottom: 56px !important; padding-left: 24px !important; padding-right: 24px !important; }
     }
     /* Mobile */
     @media (max-width: 480px) {
       .grid-3 { grid-template-columns: 1fr; }
-      .cert-grid { grid-template-columns: 1fr; }
-      .gallery { grid-template-columns:1fr; }
       .award-list { grid-template-columns:1fr; }
-      section { padding-left: 18px !important; padding-right: 18px !important; padding-top: 64px !important; padding-bottom: 64px !important; }
+      section { padding-left: 18px !important; padding-right: 18px !important; padding-top: 48px !important; padding-bottom: 48px !important; }
       .hero-proj > div:last-child { padding: 24px 20px !important; }
       #modal-inner > div:last-child { padding: 20px 20px 32px !important; }
       #modal-specs { grid-template-columns: 1fr !important; }
@@ -232,6 +230,30 @@
     @media (max-width:768px){ .case-links a, .tlink { display:inline-block; padding:12px 0; } #menu-btn { display:inline-block; min-height:44px; } .nav-links .nav-resume { display:none; }
       #top.hero { padding-top:104px !important; }
       #mobile-menu.open { background:#ECEAE3; }
+      .gallery { grid-template-columns:1fr 1fr; gap:10px; }
+      .gtile-media { aspect-ratio:4/5 !important; }
+      .gtile-text { grid-column:1/-1; min-height:150px; padding:20px; }
+      .gtile-cap { padding:14px; }
+      .gtile-eyebrow { font-size:9px; letter-spacing:1px; }
+      .gtile-name { font-size:18px; }
+      .gtile-sub { display:none; }
+      .award-cell { padding:20px; }
+      .award-title { margin-top:6px; }
+      .award-desc { margin-top:6px; }
+      .award-item { padding:16px 20px; }
+      .award-item .award-label { margin-bottom:6px; }
+      .grid-2 > div { padding:20px !important; }
+      .repeat { display:none !important; }
+      .filter-tabs { gap:6px; margin-bottom:20px; }
+      .ftab { padding:12px; letter-spacing:0.04em; }
+      .gtile img[src*="clarity"] { object-position:right; }
+      .case-links a { padding:9px 0; }
+      #skills .grid-2 { gap:20px; }
+      #skills .grid-2 > div { padding:0 !important; background:none !important; border:0 !important; }
+      #skills h3 { margin-bottom:8px !important; }
+      #skills .grid-2 span { padding:6px 12px !important; }
+      #bio-card { padding:26px 22px !important; border-radius:24px !important; }
+      #education .aos { padding:24px 22px !important; }
       #education [style*="text-align:right"] { text-align:left !important; }
       #projects a[style*="justify-content:space-between"] { flex-direction:column; align-items:flex-start !important; gap:4px; } }
 
@@ -295,8 +317,8 @@
     </a>
     <div class="nav-links">
       <a href="#projects" data-section="projects">Projects</a>
-      <a href="#education" data-section="education">Education</a>
       <a href="#internships" data-section="internships">Experience</a>
+      <a href="#education" data-section="education">Education</a>
       <a href="#awards" data-section="awards">Awards</a>
       <a href="#contact" data-section="contact">Contact</a>
       <a href="mailto:sidb0901@gmail.com?subject=Resume%20request" class="nav-resume">Request Resume</a>
@@ -305,8 +327,8 @@
   </div>
   <div id="mobile-menu">
     <a href="#projects">Projects</a>
-    <a href="#education">Education</a>
     <a href="#internships">Experience</a>
+    <a href="#education">Education</a>
     <a href="#awards">Awards</a>
     <a href="#contact">Contact</a>
     <a href="mailto:sidb0901@gmail.com?subject=Resume%20request">Request Resume</a>
@@ -353,7 +375,7 @@
 </section>
 
 <!-- ═══ BIO ═══ -->
-<section style="padding:clamp(64px,9vw,120px) 32px; background:#F0EEE6;">
+<section style="padding:clamp(44px,5vw,64px) 32px; background:#F0EEE6;">
     <div style="max-width:1120px; margin:0 auto;">
       <h2 class="sr-only">About</h2>
       <div id="bio-card" style="background:#C8CDB0; border-radius:40px; padding:clamp(40px,6vw,72px); transform-origin:center top; will-change:transform, border-radius;">
@@ -362,155 +384,8 @@
     </div>
   </section>
 
-<!-- ═══ EDUCATION ═══ -->
-<section id="education" style="padding:clamp(96px,12vw,176px) 32px; background:#E7E3D9;">
-  <div style="max-width:1120px; margin:0 auto;">
-    <div style="text-align:left; margin-bottom:52px;">
-      <p style="font-size:12px; font-weight:600; color:#5C6145; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Academic Record</p>
-      <h2 style="font-size:clamp(2rem, 4.5vw, 3rem); font-weight:700; letter-spacing:-0.02em; color:#141413;">Education</h2>
-    </div>
-
-    <!-- IBDP -->
-    <div class="aos" style="background:#F0EEE6; border:1px solid #E2DFD5; border-radius:24px; padding:40px 44px; margin-bottom:16px;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
-        <div>
-          <span style="font-size:12px; font-weight:600; color:#5C6145; text-transform:uppercase; letter-spacing:1.2px;">Currently Enrolled</span>
-          <h3 style="font-size:24px; font-weight:700; color:#141413; letter-spacing:-0.8px; margin-top:8px;">IB Diploma Programme (IBDP)</h3>
-          <p style="font-size:15px; color:#5F5E57; margin-top:4px;">Global Indian International School · Singapore</p>
-        </div>
-        <div style="text-align:right;">
-          <span style="font-size:13px; font-weight:600; color:#5F5E57;">2025 – 2027</span>
-          <div style="margin-top:8px;">
-            <span style="font-size:15px; font-weight:700; color:#141413;">41 / 42</span>
-            <span style="font-size:13px; color:#5F5E57; margin-left:6px;">Predicted</span>
-          </div>
-        </div>
-      </div>
-      <div class="subj-grid">
-        <div>
-          <p style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;">HL Subjects</p>
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:14px; color:#141413;">Mathematics AA</span>
-              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:14px; color:#141413;">Physics</span>
-              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:14px; color:#141413;">Chemistry</span>
-              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <p style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;">SL Subjects</p>
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:14px; color:#141413;">Business Management</span>
-              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:14px; color:#141413;">English Language & Lit</span>
-              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">6</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:14px; color:#141413;">Spanish Ab Initio</span>
-              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="cert-grid">
-        <div>
-          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">SAT</span>
-          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">1530 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· M 780 · E 750</span></p>
-        </div>
-        <div>
-          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">AP Biology</span>
-          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">5 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· 2026</span></p>
-        </div>
-        <div>
-          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">Harvard CS50</span>
-          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">In Progress <span style="font-weight:400; font-size:13px; color:#5F5E57;">· 2026</span></p>
-        </div>
-        <div>
-          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">IIT Madras – Bioengineering</span>
-          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">100 / 100 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· Final Exam</span></p>
-        </div>
-        <div>
-          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">IIT Madras – Math Unplugged</span>
-          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">92 / 100 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· Final Exam</span></p>
-        </div>
-        <div>
-          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">DELF French</span>
-          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">A1 & A2 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· Certified</span></p>
-        </div>
-        <div>
-          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">freeCodeCamp</span>
-          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">HTML & CSS <span style="font-weight:400; font-size:13px; color:#5F5E57;">· Certified</span></p>
-        </div>
-      </div>
-    </div>
-
-    <!-- IGCSE -->
-    <div class="aos" style="background:#F0EEE6; border:1px solid #E2DFD5; border-radius:24px; padding:40px 44px;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
-        <div>
-          <h3 style="font-size:24px; font-weight:700; color:#141413; letter-spacing:-0.8px;">IGCSE</h3>
-          <p style="font-size:15px; color:#5F5E57; margin-top:4px;">Global Indian International School · Singapore</p>
-        </div>
-        <span style="font-size:13px; font-weight:600; color:#5F5E57;">2024 – 2025</span>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
-        <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:6px 16px; border-radius:980px;">8 A* subjects</span>
-        <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:6px 16px; border-radius:980px;">ICE Distinction (Cambridge)</span>
-        <span style="font-size:13px; font-weight:500; color:#5F5E57; background:#E7E3D9; padding:6px 16px; border-radius:980px;">8 Subject Proficiency Awards</span>
-        <span style="font-size:13px; font-weight:500; color:#5F5E57; background:#E7E3D9; padding:6px 16px; border-radius:980px;">APJ Abdul Kalam Award – 2nd Prize</span>
-        <span style="font-size:13px; font-weight:500; color:#5F5E57; background:#E7E3D9; padding:6px 16px; border-radius:980px;">Global Future Ready Merit Scholarship</span>
-      </div>
-      <p style="font-size:13px; color:#5F5E57; margin-top:14px;">Extended Maths · Additional Maths · Computer Science · Physics · Chemistry · Biology · French · FLE · English Literature</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ INTERNSHIPS ═══ -->
-<section id="internships" style="padding:clamp(96px,12vw,176px) 32px; background:#F0EEE6;">
-  <div style="max-width:1120px; margin:0 auto;">
-    <div style="text-align:left; margin-bottom:52px;">
-      <p style="font-size:12px; font-weight:600; color:#5C6145; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Industry Experience</p>
-      <h2 style="font-size:clamp(2rem, 4.5vw, 3rem); font-weight:700; letter-spacing:-0.02em; color:#141413;">Internships</h2>
-    </div>
-
-    <div style="display:flex; flex-direction:column; gap:12px;">
-      <div class="aos" style="background:#E7E3D9; border-radius:20px; padding:32px 36px;">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h3 style="font-size:19px; font-weight:600; color:#141413; letter-spacing:-0.3px;">KPIT Technologies</h3>
-            <p style="font-size:14px; color:#5F5E57; margin-top:3px;">Intern – AI & Digital Solutions</p>
-          </div>
-          <span style="font-size:12px; font-weight:500; color:#5F5E57; white-space:nowrap;">8 Jun – 20 Jul 2026</span>
-        </div>
-        <p style="font-size:14px; color:#5F5E57; margin-top:14px; line-height:1.65;">6-week AI learning track (18 sessions): Python and data fundamentals, ML classification and regression notebooks, prompt engineering, a designed internship FAQ assistant, and a capstone study-planning agent built on a goal → plan → do → check → revise loop.</p>
-      </div>
-
-      <div class="aos" style="background:#E7E3D9; border-radius:20px; padding:32px 36px;">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h3 style="font-size:19px; font-weight:600; color:#141413; letter-spacing:-0.3px;">Bonji Naturals</h3>
-            <p style="font-size:14px; color:#5F5E57; margin-top:3px;">Mentored Intern – BuildUp Internship Program</p>
-          </div>
-          <span style="font-size:12px; font-weight:500; color:#5F5E57; white-space:nowrap;">Jun – Aug 2026</span>
-        </div>
-        <p style="font-size:14px; color:#5F5E57; margin-top:14px; line-height:1.65;">Selected for the competitive BuildUp Mentored Internship Program (Summer 2026). Sole backend engineer on two AI systems: a RAG-based product-recommendation chatbot, live in production on Bonji's site, and a browser-based computer-vision skin and hair analysis engine, delivered and awaiting rollout. Frontends were built by teammates.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ═══ FEATURED PROJECTS ═══ -->
-<section id="projects" style="padding:clamp(96px,12vw,176px) 32px; background:#E7E3D9;">
+<section id="projects" style="padding:clamp(56px,7vw,92px) 32px; background:#E7E3D9;">
   <div style="max-width:1120px; margin:0 auto;">
     <div style="text-align:left; margin-bottom:30px;">
       <p class="sec-label">Selected Work · Achievements</p>
@@ -608,9 +483,34 @@
     <p class="case-links aos">Deep dives: <a href="projects/lyra.html">LYRA case study</a> · <a href="projects/canis.html">CANIS case study</a> · <a href="projects/lynx.html">LYNX case study</a></p>
     <p class="case-links aos" style="margin-top:10px;">Try them in 3D: <a href="projects/lynx-sim.html">Drive LYNX</a> · <a href="projects/canis-sim.html">Drive CANIS</a> · <a href="projects/volans-sim.html">Fly VOLANS</a> · <a href="projects/tensegrity-sim.html">Drop TENSEGRITY</a> · <a href="projects/lyra-v1.html">LYRA v1</a> · <a href="projects/lyra-v2.html">LYRA v2</a> · <a href="projects/riscv-sim.html">Step through the CPU</a> · <a href="projects/orpheus-sim.html">Move ORPHEUS</a></p>
 
-    <!-- OTHER PROJECTS -->
-      <div style="margin-top:52px;">
-        <h3 style="font-size:20px; font-weight:600; color:#141413; margin-bottom:14px; letter-spacing:-0.3px;">Other Projects</h3>
+    <!-- CURRENT & SLATED PROJECTS -->
+      <div style="margin-top:36px;">
+        <h3 style="font-size:20px; font-weight:600; color:#141413; margin-bottom:14px; letter-spacing:-0.3px;">Current &amp; Slated Projects</h3>
+        <div style="background:#F0EEE6; border:1px solid #E2DFD5; border-radius:20px; overflow:hidden;">
+          <div class="proj-group-label">Current</div>
+          <div class="repeat" style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
+            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">VOLANS</strong> — Caltech M4-inspired micro drone that flies, lands, and drives on its ring-prop wheels, with an onboard camera. <a href="projects/volans-sim.html" style="color:#141413; font-weight:600;">Fly it in 3D</a></span>
+            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Robotics · CAD design in progress</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
+            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">TENSEGRITY</strong> — SUPERball-inspired tensegrity lander testbed: instrumented drop tests against a rigid-box control. <a href="projects/tensegrity-sim.html" style="color:#141413; font-weight:600;">Drop it in 3D</a></span>
+            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Space robotics · Current</span>
+          </div>
+          <div class="repeat" style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
+            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">LYNX</strong> — 12-DOF quadruped robot with person-following autonomy, built on an open-source SpotMicro base. <a href="projects/lynx-sim.html" style="color:#141413; font-weight:600;">Drive it in 3D</a></span>
+            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Solo · Building</span>
+          </div>
+          <div class="proj-group-label">Slated next</div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px;">
+            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">ORPHEUS</strong> — closed-loop acoustic levitation manipulator, studying how little hardware programmable control needs. <a href="projects/orpheus-sim.html" style="color:#141413; font-weight:600;">Move it in 3D</a></span>
+            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">After VOLANS &amp; TENSEGRITY</span>
+          </div>
+        </div>
+      </div>
+      <details class="more">
+        <summary>Show 7 smaller projects</summary>
+      <!-- OTHER PROJECTS -->
+      <div>
         <div style="background:#F0EEE6; border:1px solid #E2DFD5; border-radius:20px; overflow:hidden;">
           <!-- AI / Machine Learning -->
           <div class="proj-group-label">AI / Machine Learning</div>
@@ -648,38 +548,164 @@
           </a>
         </div>
       </div>
+      </details>
+  </div>
+</section>
 
-      <!-- CURRENT & SLATED PROJECTS -->
-      <div style="margin-top:52px;">
-        <h3 style="font-size:20px; font-weight:600; color:#141413; margin-bottom:14px; letter-spacing:-0.3px;">Current &amp; Slated Projects</h3>
-        <div style="background:#F0EEE6; border:1px solid #E2DFD5; border-radius:20px; overflow:hidden;">
-          <div class="proj-group-label">Current</div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
-            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">VOLANS</strong> — Caltech M4-inspired micro drone that flies, lands, and drives on its ring-prop wheels, with an onboard camera. <a href="projects/volans-sim.html" style="color:#141413; font-weight:600;">Fly it in 3D</a></span>
-            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Robotics · CAD design in progress</span>
+<!-- ═══ INTERNSHIPS ═══ -->
+<section id="internships" style="padding:clamp(56px,7vw,92px) 32px; background:#F0EEE6;">
+  <div style="max-width:1120px; margin:0 auto;">
+    <div style="text-align:left; margin-bottom:32px;">
+      <p style="font-size:12px; font-weight:600; color:#5C6145; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Industry Experience</p>
+      <h2 style="font-size:clamp(2rem, 4.5vw, 3rem); font-weight:700; letter-spacing:-0.02em; color:#141413;">Internships</h2>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="aos" style="background:#E7E3D9; border-radius:20px; padding:32px 36px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="font-size:19px; font-weight:600; color:#141413; letter-spacing:-0.3px;">KPIT Technologies</h3>
+            <p style="font-size:14px; color:#5F5E57; margin-top:3px;">Intern – AI & Digital Solutions</p>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
-            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">TENSEGRITY</strong> — SUPERball-inspired tensegrity lander testbed: instrumented drop tests against a rigid-box control. <a href="projects/tensegrity-sim.html" style="color:#141413; font-weight:600;">Drop it in 3D</a></span>
-            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Space robotics · Current</span>
+          <span style="font-size:12px; font-weight:500; color:#5F5E57; white-space:nowrap;">8 Jun – 20 Jul 2026</span>
+        </div>
+        <p style="font-size:14px; color:#5F5E57; margin-top:14px; line-height:1.65;">6-week AI learning track (18 sessions): Python and data fundamentals, ML classification and regression notebooks, prompt engineering, a designed internship FAQ assistant, and a capstone study-planning agent built on a goal → plan → do → check → revise loop.</p>
+      </div>
+
+      <div class="aos" style="background:#E7E3D9; border-radius:20px; padding:32px 36px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="font-size:19px; font-weight:600; color:#141413; letter-spacing:-0.3px;">Bonji Naturals</h3>
+            <p style="font-size:14px; color:#5F5E57; margin-top:3px;">Mentored Intern – BuildUp Internship Program</p>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px; border-bottom:1px solid #E2DFD5;">
-            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">LYNX</strong> — 12-DOF quadruped robot with person-following autonomy, built on an open-source SpotMicro base. <a href="projects/lynx-sim.html" style="color:#141413; font-weight:600;">Drive it in 3D</a></span>
-            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">Solo · Building</span>
-          </div>
-          <div class="proj-group-label">Slated next</div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:16px 28px;">
-            <span style="font-size:15px; font-weight:500; color:#141413; flex:1 1 260px;"><strong style="font-weight:700;">ORPHEUS</strong> — closed-loop acoustic levitation manipulator, studying how little hardware programmable control needs. <a href="projects/orpheus-sim.html" style="color:#141413; font-weight:600;">Move it in 3D</a></span>
-            <span style="font-size:13px; color:#5F5E57; white-space:nowrap;">After VOLANS &amp; TENSEGRITY</span>
+          <span style="font-size:12px; font-weight:500; color:#5F5E57; white-space:nowrap;">Jun – Aug 2026</span>
+        </div>
+        <p style="font-size:14px; color:#5F5E57; margin-top:14px; line-height:1.65;">Selected for the competitive BuildUp Mentored Internship Program (Summer 2026). Sole backend engineer on two AI systems: a RAG-based product-recommendation chatbot, live in production on Bonji's site, and a browser-based computer-vision skin and hair analysis engine, delivered and awaiting rollout. Frontends were built by teammates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EDUCATION ═══ -->
+<section id="education" style="padding:clamp(56px,7vw,92px) 32px; background:#E7E3D9;">
+  <div style="max-width:1120px; margin:0 auto;">
+    <div style="text-align:left; margin-bottom:32px;">
+      <p style="font-size:12px; font-weight:600; color:#5C6145; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Academic Record</p>
+      <h2 style="font-size:clamp(2rem, 4.5vw, 3rem); font-weight:700; letter-spacing:-0.02em; color:#141413;">Education</h2>
+    </div>
+
+    <!-- IBDP -->
+    <div class="aos" style="background:#F0EEE6; border:1px solid #E2DFD5; border-radius:24px; padding:40px 44px; margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+        <div>
+          <span style="font-size:12px; font-weight:600; color:#5C6145; text-transform:uppercase; letter-spacing:1.2px;">Currently Enrolled</span>
+          <h3 style="font-size:24px; font-weight:700; color:#141413; letter-spacing:-0.8px; margin-top:8px;">IB Diploma Programme (IBDP)</h3>
+          <p style="font-size:15px; color:#5F5E57; margin-top:4px;">Global Indian International School · Singapore</p>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:13px; font-weight:600; color:#5F5E57;">2025 – 2027</span>
+          <div style="margin-top:8px;">
+            <span style="font-size:15px; font-weight:700; color:#141413;">41 / 42</span>
+            <span style="font-size:13px; color:#5F5E57; margin-left:6px;">Predicted</span>
           </div>
         </div>
       </div>
+      <div class="subj-grid">
+        <div>
+          <p style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;">HL Subjects</p>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:#141413;">Mathematics AA</span>
+              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:#141413;">Physics</span>
+              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:#141413;">Chemistry</span>
+              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;">SL Subjects</p>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:#141413;">Business Management</span>
+              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:#141413;">English Language & Lit</span>
+              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">6</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:#141413;">Spanish Ab Initio</span>
+              <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:3px 10px; border-radius:980px;">7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cert-grid">
+        <div>
+          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">SAT</span>
+          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">1530 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· M 780 · E 750</span></p>
+        </div>
+        <div>
+          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">AP Biology</span>
+          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">5 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· 2026</span></p>
+        </div>
+        <div>
+          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">Harvard CS50</span>
+          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">In Progress <span style="font-weight:400; font-size:13px; color:#5F5E57;">· 2026</span></p>
+        </div>
+        <div>
+          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">IIT Madras – Bioengineering</span>
+          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">100 / 100 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· Final Exam</span></p>
+        </div>
+        <div>
+          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">IIT Madras – Math Unplugged</span>
+          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">92 / 100 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· Final Exam</span></p>
+        </div>
+        <div>
+          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">DELF French</span>
+          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">A1 & A2 <span style="font-weight:400; font-size:13px; color:#5F5E57;">· Certified</span></p>
+        </div>
+        <div>
+          <span style="font-size:11px; font-weight:600; color:#5F5E57; text-transform:uppercase; letter-spacing:1px;">freeCodeCamp</span>
+          <p style="font-size:15px; font-weight:600; color:#141413; margin-top:3px;">HTML & CSS <span style="font-weight:400; font-size:13px; color:#5F5E57;">· Certified</span></p>
+        </div>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>Show IGCSE results</summary>
+      <!-- IGCSE -->
+    <div class="aos" style="background:#F0EEE6; border:1px solid #E2DFD5; border-radius:24px; padding:40px 44px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h3 style="font-size:24px; font-weight:700; color:#141413; letter-spacing:-0.8px;">IGCSE</h3>
+          <p style="font-size:15px; color:#5F5E57; margin-top:4px;">Global Indian International School · Singapore</p>
+        </div>
+        <span style="font-size:13px; font-weight:600; color:#5F5E57;">2024 – 2025</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+        <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:6px 16px; border-radius:980px;">8 A* subjects</span>
+        <span style="font-size:13px; font-weight:600; color:#141413; background:#E7E3D9; padding:6px 16px; border-radius:980px;">ICE Distinction (Cambridge)</span>
+        <span style="font-size:13px; font-weight:500; color:#5F5E57; background:#E7E3D9; padding:6px 16px; border-radius:980px;">8 Subject Proficiency Awards</span>
+        <span style="font-size:13px; font-weight:500; color:#5F5E57; background:#E7E3D9; padding:6px 16px; border-radius:980px;">APJ Abdul Kalam Award – 2nd Prize</span>
+        <span style="font-size:13px; font-weight:500; color:#5F5E57; background:#E7E3D9; padding:6px 16px; border-radius:980px;">Global Future Ready Merit Scholarship</span>
+      </div>
+      <p style="font-size:13px; color:#5F5E57; margin-top:14px;">Extended Maths · Additional Maths · Computer Science · Physics · Chemistry · Biology · French · FLE · English Literature</p>
+    </div>
+    </details>
   </div>
 </section>
 
 <!-- ═══ SKILLS ═══ -->
-<section id="skills" style="padding:clamp(96px,12vw,176px) 32px; background:#F0EEE6; position:relative; overflow:hidden;">
+<section id="skills" style="padding:clamp(56px,7vw,92px) 32px; background:#F0EEE6; position:relative; overflow:hidden;">
   <div style="max-width:1120px; margin:0 auto;">
-    <div style="text-align:left; margin-bottom:52px;">
+    <div style="text-align:left; margin-bottom:32px;">
       <p style="font-size:12px; font-weight:600; color:#5C6145; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">What I Work With</p>
       <h2 style="font-size:clamp(2rem, 4.5vw, 3rem); font-weight:700; letter-spacing:-0.02em; color:#141413;">Skills &amp; Technologies</h2>
     </div>
@@ -731,7 +757,7 @@
 </section>
 
 <!-- ═══ AWARDS ═══ -->
-<section id="awards" style="padding:clamp(96px,12vw,176px) 32px; background:#E7E3D9;">
+<section id="awards" style="padding:clamp(56px,7vw,92px) 32px; background:#E7E3D9;">
   <div style="max-width:1120px; margin:0 auto;">
     <div style="text-align:left; margin-bottom:38px;">
       <p class="sec-label">Recognition</p>
@@ -766,8 +792,9 @@
       </div>
     </div>
 
-    <!-- Further recognition — labeled editorial grid -->
-    <div class="award-list aos">
+    <details class="more">
+      <summary>Show 10 more awards</summary>
+      <div class="award-list">
       <div class="award-item">
         <span class="award-label">IB Global Youth Action Fund · 2026</span>
         <p class="ai-text">USD 1,200 Grant · Awarded to build and deploy FIRE</p>
@@ -792,10 +819,6 @@
         <span class="award-label">Intl. Business Olympiad · 2026</span>
         <p class="ai-text">Bronze · Finals (Top 5 regional)</p>
       </div>
-    </div>
-    <details class="more">
-      <summary>Show 4 more awards</summary>
-      <div class="award-list">
         <div class="award-item">
           <span class="award-label">GIIS Ideate · 2024</span>
           <p class="ai-text">3rd Place · Inter-school innovation competition (Ahmedabad)</p>
@@ -818,9 +841,9 @@
 </section>
 
 <!-- ═══ ACTIVITIES ═══ -->
-<section id="activities" style="padding:clamp(96px,12vw,176px) 32px; background:#F0EEE6;">
+<section id="activities" style="padding:clamp(56px,7vw,92px) 32px; background:#F0EEE6;">
   <div style="max-width:1120px; margin:0 auto;">
-    <div style="text-align:left; margin-bottom:52px;">
+    <div style="text-align:left; margin-bottom:32px;">
       <p style="font-size:12px; font-weight:600; color:#5C6145; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Beyond the Lab</p>
       <h2 style="font-size:clamp(2rem, 4.5vw, 3rem); font-weight:700; letter-spacing:-0.02em; color:#141413;">Extracurriculars</h2>
     </div>
@@ -843,7 +866,10 @@
         <p style="font-size:13px; color:#5F5E57; margin-top:5px;">Academic Team Member</p>
         <p style="font-size:14px; color:#5F5E57; margin-top:12px; line-height:1.65;">Taught Python, HTML and CSS workshops to 100+ lower-secondary students. Co-organised and judged the school's annual hackathon (300+ participants).</p>
       </div>
-
+    </div>
+    <details class="more">
+      <summary>Show 4 more activities</summary>
+      <div class="grid-2">
       <div class="aos" style="background:#E7E3D9; border-radius:20px; padding:32px; transition:transform 0.3s;" style-hover="transform:translateY(-3px)">
         <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px;">
           <h3 style="font-size:18px; font-weight:600; color:#141413; letter-spacing:-0.3px;">Model United Nations</h3>
@@ -861,7 +887,6 @@
         <p style="font-size:13px; color:#5F5E57; margin-top:5px;">Volunteer Tutor — English & Mathematics</p>
         <p style="font-size:14px; color:#5F5E57; margin-top:12px; line-height:1.65;">Weekly virtual English and Mathematics lessons for underprivileged children — 180+ students across 6 groups in India.</p>
       </div>
-
       <div class="aos" style="background:#E7E3D9; border-radius:20px; padding:32px; transition:transform 0.3s;" style-hover="transform:translateY(-3px)">
         <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px;">
           <h3 style="font-size:18px; font-weight:600; color:#141413; letter-spacing:-0.3px;">GIIS Law Summit & Aviation Club</h3>
@@ -879,14 +904,15 @@
         <p style="font-size:13px; color:#5F5E57; margin-top:5px;">Cricket Vice-Captain · Swimming · Krav Maga</p>
         <p style="font-size:14px; color:#5F5E57; margin-top:12px; line-height:1.65;">Vice-Captain of inter-house cricket team. SwimSafer Gold certified swimmer. 2+ years of Krav Maga self-defence training.</p>
       </div>
-    </div>
+      </div>
+    </details>
   </div>
 </section>
 
 <!-- ═══ TIMELINE ═══ -->
-<section id="timeline" style="padding:clamp(96px,12vw,176px) 32px; background:#E7E3D9;">
+<section id="timeline" style="padding:clamp(56px,7vw,92px) 32px; background:#E7E3D9;">
   <div style="max-width:1120px; margin:0 auto;">
-    <div style="text-align:left; margin-bottom:72px;">
+    <div style="text-align:left; margin-bottom:36px;">
       <p style="font-size:12px; font-weight:600; color:#5C6145; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">The Journey</p>
       <h2 style="font-size:clamp(2rem, 4.5vw, 3rem); font-weight:700; letter-spacing:-0.02em; color:#141413;">My Story</h2>
     </div>
@@ -986,7 +1012,7 @@
 </section>
 
 <!-- ═══ CONTACT ═══ -->
-<section id="contact" style="padding:clamp(120px,15vw,180px) 32px clamp(100px,12vw,150px); background:#141413; text-align:center; position:relative; overflow:hidden;">
+<section id="contact" style="padding:clamp(72px,8vw,104px) 32px; background:#141413; text-align:center; position:relative; overflow:hidden;">
   <div style="position:absolute; top:50%; left:50%; width:800px; height:800px; transform:translate(-50%,-50%); background:radial-gradient(circle, rgba(110,115,85,0.14) 0%, transparent 58%); pointer-events:none;"></div>
 
   <div style="position:relative; z-index:1; max-width:560px; margin:0 auto;">
